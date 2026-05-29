@@ -1,861 +1,2409 @@
+ABRA
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Junho Violeta — Violência Contra a Pessoa Idosa</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-:root {
-  --primary: #7B2CBF;
-  --primary-dark: #5a189a;
-  --secondary: #9D4EDD;
-  --lilac: #C77DFF;
-  --white: #FFFFFF;
-  --light: #F8F9FA;
-  --dark: #212529;
-  --gold: #FFD166;
-  --glass: rgba(255,255,255,0.07);
-  --glass-border: rgba(255,255,255,0.13);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{width:100%;height:100%;overflow:hidden;font-family:'Poppins',sans-serif;background:#08001a}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Junho Violeta — Violência Contra a Pessoa Idosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --primary: #7B2CBF;
+      --primary-dark: #5a189a;
+      --secondary: #9D4EDD;
+      --lilac: #C77DFF;
+      --white: #FFFFFF;
+      --light: #F8F9FA;
+      --dark: #212529;
+      --gold: #FFD166;
+      --glass: rgba(255, 255, 255, 0.07);
+      --glass-border: rgba(255, 255, 255, 0.13);
+    }
 
-/* ── CANVAS ── */
-#canvas{position:fixed;inset:0;pointer-events:none;z-index:1}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
 
-/* ── SLIDES ── */
-#deck{position:relative;width:100vw;height:100vh;overflow:hidden}
-.slide{
-  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  overflow:hidden;pointer-events:none;
-  transition:transform .8s cubic-bezier(.77,0,.175,1),opacity .7s ease;
-}
-.slide[data-pos="active"]{transform:translateX(0);opacity:1;pointer-events:all;z-index:5}
-.slide[data-pos="left"] {transform:translateX(-100%);opacity:0;z-index:4}
-.slide[data-pos="right"]{transform:translateX(100%);opacity:0;z-index:4}
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      background: #08001a
+    }
 
-/* ── PROGRESS ── */
-#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--lilac),var(--gold));transition:width .5s ease;z-index:100;box-shadow:0 0 12px var(--lilac)}
+    /* ── CANVAS ── */
+    #canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1
+    }
 
-/* ── DOTS ── */
-#dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px;z-index:100}
-.dot{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.25);cursor:pointer;transition:all .3s ease}
-.dot.on{height:22px;background:var(--lilac);box-shadow:0 0 8px var(--lilac)}
+    /* ── SLIDES ── */
+    #deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden
+    }
 
-/* ── NAV ── */
-#nav{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;z-index:100;
-background:rgba(0,0,0,.45);backdrop-filter:blur(20px);padding:10px 22px;border-radius:50px;
-border:1px solid rgba(199,125,255,.25)}
-.nbtn{background:rgba(123,44,191,.55);border:1px solid rgba(199,125,255,.4);color:#fff;
-width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;transition:all .3s}
-.nbtn:hover{background:var(--primary);transform:scale(1.12);box-shadow:0 0 18px rgba(157,78,221,.7)}
-#counter{color:rgba(255,255,255,.75);font-size:13px;font-family:'Montserrat',sans-serif;min-width:52px;text-align:center}
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      pointer-events: none;
+      transition: transform .8s cubic-bezier(.77, 0, .175, 1), opacity .7s ease;
+    }
 
-/* ── FULLSCREEN ── */
-#fs{position:fixed;top:18px;right:18px;z-index:100;background:rgba(0,0,0,.4);backdrop-filter:blur(10px);
-border:1px solid rgba(199,125,255,.25);color:#fff;padding:7px 11px;border-radius:8px;cursor:pointer;font-size:15px;transition:all .3s}
-#fs:hover{background:rgba(123,44,191,.5)}
+    .slide[data-pos="active"] {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: all;
+      z-index: 5
+    }
 
-/* ── GLASS CARD ── */
-.gc{background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-border:1px solid var(--glass-border);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+    .slide[data-pos="left"] {
+      transform: translateX(-100%);
+      opacity: 0;
+      z-index: 4
+    }
 
-/* ── GRADIENT BACKGROUNDS ── */
-.bg1{background:radial-gradient(ellipse at 30% 50%,#3c096c 0%,#10002b 60%,#000 100%)}
-.bg2{background:radial-gradient(ellipse at 70% 30%,#5a189a 0%,#240046 55%,#08001a 100%)}
-.bg3{background:radial-gradient(ellipse at 50% 70%,#7b2cbf 0%,#3c096c 45%,#08001a 100%)}
-.bg4{background:radial-gradient(ellipse at 20% 80%,#4a0e8f 0%,#1a0035 55%,#08001a 100%)}
+    .slide[data-pos="right"] {
+      transform: translateX(100%);
+      opacity: 0;
+      z-index: 4
+    }
 
-/* ── TYPOGRAPHY ── */
-.tag{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;opacity:.9}
-.h1{font-family:'Montserrat',sans-serif;font-weight:900;color:#fff;line-height:1.05}
-.h2{font-family:'Montserrat',sans-serif;font-weight:800;color:#fff;line-height:1.1}
-.hl{color:var(--lilac)}
-.hg{color:var(--gold)}
-.sub{color:rgba(255,255,255,.65);font-weight:300;line-height:1.65}
+    /* ── PROGRESS ── */
+    #progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--lilac), var(--gold));
+      transition: width .5s ease;
+      z-index: 100;
+      box-shadow: 0 0 12px var(--lilac)
+    }
 
-/* ── ANIMATIONS ── */
-@keyframes fadeUp{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:translateY(0)}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes zoomIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
-@keyframes slideR{from{opacity:0;transform:translateX(55px)}to{opacity:1;transform:translateX(0)}}
-@keyframes slideL{from{opacity:0;transform:translateX(-55px)}to{opacity:1;transform:translateX(0)}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-@keyframes glow{0%,100%{filter:drop-shadow(0 0 20px rgba(199,125,255,.4))}50%{filter:drop-shadow(0 0 60px rgba(199,125,255,.9))}}
-@keyframes blob{0%,100%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%}50%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%}}
-@keyframes rotateS{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@keyframes typewrite{from{opacity:0}to{opacity:1}}
+    /* ── DOTS ── */
+    #dots {
+      position: fixed;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      z-index: 100
+    }
 
-.a-up{animation:fadeUp .8s ease both}
-.a-in{animation:fadeIn .8s ease both}
-.a-zoom{animation:zoomIn .8s ease both}
-.a-r{animation:slideR .8s ease both}
-.a-l{animation:slideL .8s ease both}
-.a-float{animation:float 3.5s ease-in-out infinite}
-.a-pulse{animation:pulse 2.5s ease-in-out infinite}
-.a-glow{animation:glow 2s ease-in-out infinite}
-.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.48s}
-.d4{animation-delay:.65s}.d5{animation-delay:.82s}.d6{animation-delay:1s}
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, .25);
+      cursor: pointer;
+      transition: all .3s ease
+    }
 
-/* ══════════════════════════════════════
+    .dot.on {
+      height: 22px;
+      background: var(--lilac);
+      box-shadow: 0 0 8px var(--lilac)
+    }
+
+    /* ── NAV ── */
+    #nav {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 100;
+      background: rgba(0, 0, 0, .45);
+      backdrop-filter: blur(20px);
+      padding: 10px 22px;
+      border-radius: 50px;
+      border: 1px solid rgba(199, 125, 255, .25)
+    }
+
+    .nbtn {
+      background: rgba(123, 44, 191, .55);
+      border: 1px solid rgba(199, 125, 255, .4);
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .3s
+    }
+
+    .nbtn:hover {
+      background: var(--primary);
+      transform: scale(1.12);
+      box-shadow: 0 0 18px rgba(157, 78, 221, .7)
+    }
+
+    #counter {
+      color: rgba(255, 255, 255, .75);
+      font-size: 13px;
+      font-family: 'Montserrat', sans-serif;
+      min-width: 52px;
+      text-align: center
+    }
+
+    /* ── FULLSCREEN ── */
+    #fs {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 100;
+      background: rgba(0, 0, 0, .4);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(199, 125, 255, .25);
+      color: #fff;
+      padding: 7px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: all .3s
+    }
+
+    #fs:hover {
+      background: rgba(123, 44, 191, .5)
+    }
+
+    /* ── GLASS CARD ── */
+    .gc {
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .3)
+    }
+
+    /* ── GRADIENT BACKGROUNDS ── */
+    .bg1 {
+      background: radial-gradient(ellipse at 30% 50%, #3c096c 0%, #10002b 60%, #000 100%)
+    }
+
+    .bg2 {
+      background: radial-gradient(ellipse at 70% 30%, #5a189a 0%, #240046 55%, #08001a 100%)
+    }
+
+    .bg3 {
+      background: radial-gradient(ellipse at 50% 70%, #7b2cbf 0%, #3c096c 45%, #08001a 100%)
+    }
+
+    .bg4 {
+      background: radial-gradient(ellipse at 20% 80%, #4a0e8f 0%, #1a0035 55%, #08001a 100%)
+    }
+
+    /* ── TYPOGRAPHY ── */
+    .tag {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+      opacity: .9
+    }
+
+    .h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.05
+    }
+
+    .h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1
+    }
+
+    .hl {
+      color: var(--lilac)
+    }
+
+    .hg {
+      color: var(--gold)
+    }
+
+    .sub {
+      color: rgba(255, 255, 255, .65);
+      font-weight: 300;
+      line-height: 1.65
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(36px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    @keyframes zoomIn {
+      from {
+        opacity: 0;
+        transform: scale(.82)
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1)
+      }
+    }
+
+    @keyframes slideR {
+      from {
+        opacity: 0;
+        transform: translateX(55px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0)
+      }
+    }
+
+    @keyframes slideL {
+      from {
+        opacity: 0;
+        transform: translateX(-55px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0)
+      }
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-18px)
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.06)
+      }
+    }
+
+    @keyframes glow {
+
+      0%,
+      100% {
+        filter: drop-shadow(0 0 20px rgba(199, 125, 255, .4))
+      }
+
+      50% {
+        filter: drop-shadow(0 0 60px rgba(199, 125, 255, .9))
+      }
+    }
+
+    @keyframes blob {
+
+      0%,
+      100% {
+        border-radius: 60% 40% 30% 70%/60% 30% 70% 40%
+      }
+
+      50% {
+        border-radius: 30% 60% 70% 40%/50% 60% 30% 60%
+      }
+    }
+
+    @keyframes rotateS {
+      from {
+        transform: rotate(0deg)
+      }
+
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    @keyframes typewrite {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    .a-up {
+      animation: fadeUp .8s ease both
+    }
+
+    .a-in {
+      animation: fadeIn .8s ease both
+    }
+
+    .a-zoom {
+      animation: zoomIn .8s ease both
+    }
+
+    .a-r {
+      animation: slideR .8s ease both
+    }
+
+    .a-l {
+      animation: slideL .8s ease both
+    }
+
+    .a-float {
+      animation: float 3.5s ease-in-out infinite
+    }
+
+    .a-pulse {
+      animation: pulse 2.5s ease-in-out infinite
+    }
+
+    .a-glow {
+      animation: glow 2s ease-in-out infinite
+    }
+
+    .d1 {
+      animation-delay: .15s
+    }
+
+    .d2 {
+      animation-delay: .3s
+    }
+
+    .d3 {
+      animation-delay: .48s
+    }
+
+    .d4 {
+      animation-delay: .65s
+    }
+
+    .d5 {
+      animation-delay: .82s
+    }
+
+    .d6 {
+      animation-delay: 1s
+    }
+
+    /* ══════════════════════════════════════
    SLIDE 1 — ABERTURA
 ══════════════════════════════════════ */
-#s1 .blob{position:absolute;filter:blur(90px);pointer-events:none;border-radius:50%;animation:blob 9s ease-in-out infinite}
-#s1 .blob1{width:700px;height:700px;background:radial-gradient(circle,rgba(123,44,191,.5) 0%,transparent 70%);top:-150px;right:-120px}
-#s1 .blob2{width:500px;height:500px;background:radial-gradient(circle,rgba(199,125,255,.3) 0%,transparent 70%);bottom:-100px;left:-80px;animation-delay:-4s}
-#s1 .main{font-family:'Montserrat',sans-serif;font-size:clamp(70px,11vw,130px);font-weight:900;letter-spacing:-3px;
-background:linear-gradient(135deg,#fff 0%,var(--lilac) 45%,var(--gold) 100%);
--webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:.95;margin-bottom:18px}
-#s1 .badge{display:inline-flex;align-items:center;gap:10px;background:rgba(123,44,191,.35);
-border:1px solid rgba(199,125,255,.45);padding:11px 26px;border-radius:50px;
-color:var(--lilac);font-size:13px;font-weight:600;letter-spacing:2px;backdrop-filter:blur(10px)}
-#s1 .orbit{position:absolute;width:420px;height:420px;border-radius:50%;border:1px dashed rgba(199,125,255,.2);
-top:50%;left:50%;transform:translate(-50%,-50%);animation:rotateS 18s linear infinite}
+    #s1 .blob {
+      position: absolute;
+      filter: blur(90px);
+      pointer-events: none;
+      border-radius: 50%;
+      animation: blob 9s ease-in-out infinite
+    }
 
-/* ══════════════════════════════════════
+    #s1 .blob1 {
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(123, 44, 191, .5) 0%, transparent 70%);
+      top: -150px;
+      right: -120px
+    }
+
+    #s1 .blob2 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(199, 125, 255, .3) 0%, transparent 70%);
+      bottom: -100px;
+      left: -80px;
+      animation-delay: -4s
+    }
+
+    #s1 .main {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(70px, 11vw, 130px);
+      font-weight: 900;
+      letter-spacing: -3px;
+      background: linear-gradient(135deg, #fff 0%, var(--lilac) 45%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: .95;
+      margin-bottom: 18px
+    }
+
+    #s1 .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(123, 44, 191, .35);
+      border: 1px solid rgba(199, 125, 255, .45);
+      padding: 11px 26px;
+      border-radius: 50px;
+      color: var(--lilac);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      backdrop-filter: blur(10px)
+    }
+
+    #s1 .orbit {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      border: 1px dashed rgba(199, 125, 255, .2);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: rotateS 18s linear infinite
+    }
+
+    /* ══════════════════════════════════════
    SLIDE 2 — O QUE É
 ══════════════════════════════════════ */
-.tcard{padding:26px 32px;display:flex;align-items:center;gap:26px;margin-bottom:16px}
-.tcard-ico{font-size:44px;flex-shrink:0}
-.tcard-date{font-family:'Montserrat',sans-serif;font-size:clamp(30px,5vw,54px);font-weight:900;color:var(--gold);line-height:1}
+    .tcard {
+      padding: 26px 32px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      margin-bottom: 16px
+    }
 
-/* ══════════════════════════════════════
+    .tcard-ico {
+      font-size: 44px;
+      flex-shrink: 0
+    }
+
+    .tcard-date {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(30px, 5vw, 54px);
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1
+    }
+
+    /* ══════════════════════════════════════
    SLIDE 3 — ESTATÍSTICAS
 ══════════════════════════════════════ */
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:90%;max-width:860px}
-.scard{padding:34px 26px;text-align:center}
-.snum{font-family:'Montserrat',sans-serif;font-size:clamp(50px,7vw,82px);font-weight:900;
-background:linear-gradient(135deg,var(--lilac),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
-.slbl{color:rgba(255,255,255,.75);font-size:14px;margin-top:8px}
-.sico{font-size:34px;display:block;margin-bottom:10px}
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      width: 90%;
+      max-width: 860px
+    }
 
-/* ══════════════════════════════════════
+    .scard {
+      padding: 34px 26px;
+      text-align: center
+    }
+
+    .snum {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(50px, 7vw, 82px);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--lilac), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1
+    }
+
+    .slbl {
+      color: rgba(255, 255, 255, .75);
+      font-size: 14px;
+      margin-top: 8px
+    }
+
+    .sico {
+      font-size: 34px;
+      display: block;
+      margin-bottom: 10px
+    }
+
+    /* ══════════════════════════════════════
    SLIDE 4 — DEFINIÇÃO
 ══════════════════════════════════════ */
-.defcard{padding:44px 48px;position:relative;margin:24px 0;text-align:center}
-.defcard .badge-top{position:absolute;top:-16px;left:50%;transform:translateX(-50%);
-background:linear-gradient(135deg,var(--primary),var(--secondary));padding:6px 22px;
-border-radius:20px;font-size:11px;color:#fff;font-weight:700;letter-spacing:2.5px;white-space:nowrap}
-.deftext{font-size:clamp(17px,2.3vw,24px);color:rgba(255,255,255,.9);font-weight:300;line-height:1.75;font-style:italic}
-.icon-row{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:26px}
-.ico-item{display:flex;flex-direction:column;align-items:center;gap:7px;cursor:default}
-.ico-circle{width:66px;height:66px;border-radius:50%;background:rgba(123,44,191,.3);
-border:2px solid rgba(199,125,255,.35);display:flex;align-items:center;justify-content:center;
-font-size:26px;transition:all .35s}
-.ico-circle:hover{background:rgba(123,44,191,.65);transform:translateY(-8px);box-shadow:0 18px 36px rgba(157,78,221,.45)}
-.ico-lbl{color:rgba(255,255,255,.65);font-size:12px;font-weight:500}
+    .defcard {
+      padding: 44px 48px;
+      position: relative;
+      margin: 24px 0;
+      text-align: center
+    }
 
-/* ══════════════════════════════════════
+    .defcard .badge-top {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      padding: 6px 22px;
+      border-radius: 20px;
+      font-size: 11px;
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      white-space: nowrap
+    }
+
+    .deftext {
+      font-size: clamp(17px, 2.3vw, 24px);
+      color: rgba(255, 255, 255, .9);
+      font-weight: 300;
+      line-height: 1.75;
+      font-style: italic
+    }
+
+    .icon-row {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 26px
+    }
+
+    .ico-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      cursor: default
+    }
+
+    .ico-circle {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: rgba(123, 44, 191, .3);
+      border: 2px solid rgba(199, 125, 255, .35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      transition: all .35s
+    }
+
+    .ico-circle:hover {
+      background: rgba(123, 44, 191, .65);
+      transform: translateY(-8px);
+      box-shadow: 0 18px 36px rgba(157, 78, 221, .45)
+    }
+
+    .ico-lbl {
+      color: rgba(255, 255, 255, .65);
+      font-size: 12px;
+      font-weight: 500
+    }
+
+    /* ══════════════════════════════════════
    SLIDE 5 — TIPOS
 ══════════════════════════════════════ */
-.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:24px}
-.vcard{padding:28px 20px;text-align:center;cursor:default;transition:all .4s;position:relative;overflow:hidden}
-.vcard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
-background:linear-gradient(90deg,var(--primary),var(--lilac));transform:scaleX(0);transition:transform .4s}
-.vcard:hover::after{transform:scaleX(1)}
-.vcard:hover{transform:translateY(-7px);background:rgba(123,44,191,.22);border-color:rgba(199,125,255,.45)}
-.vico{font-size:46px;display:block;margin-bottom:14px}
-.vtitle{font-family:'Montserrat',sans-serif;font-size:17px;font-weight:700;color:#fff;margin-bottom:10px}
-.vdesc{color:rgba(255,255,255,.55);font-size:12px;line-height:1.6;max-height:0;overflow:hidden;transition:max-height .4s}
-.vcard:hover .vdesc{max-height:90px}
+    .vgrid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+      margin-top: 24px
+    }
 
-/* ══════════════════════════════════════
+    .vcard {
+      padding: 28px 20px;
+      text-align: center;
+      cursor: default;
+      transition: all .4s;
+      position: relative;
+      overflow: hidden
+    }
+
+    .vcard::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--lilac));
+      transform: scaleX(0);
+      transition: transform .4s
+    }
+
+    .vcard:hover::after {
+      transform: scaleX(1)
+    }
+
+    .vcard:hover {
+      transform: translateY(-7px);
+      background: rgba(123, 44, 191, .22);
+      border-color: rgba(199, 125, 255, .45)
+    }
+
+    .vico {
+      font-size: 46px;
+      display: block;
+      margin-bottom: 14px
+    }
+
+    .vtitle {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px
+    }
+
+    .vdesc {
+      color: rgba(255, 255, 255, .55);
+      font-size: 12px;
+      line-height: 1.6;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s
+    }
+
+    .vcard:hover .vdesc {
+      max-height: 90px
+    }
+
+    /* ══════════════════════════════════════
    SLIDE 6 — PSICOLOGIA
 ══════════════════════════════════════ */
-.psych-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;width:90%;max-width:1050px}
-.pitem{display:flex;align-items:center;gap:18px;padding:18px 22px;margin-bottom:14px;transition:all .3s}
-.pitem:hover{transform:translateX(8px)}
-.pico{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--secondary));
-display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
-.ptxt h4{color:#fff;font-size:15px;font-weight:600;margin-bottom:3px}
-.ptxt p{color:rgba(255,255,255,.55);font-size:12px}
-.brain{display:flex;align-items:center;justify-content:center}
-.brain-orb{width:280px;height:280px;border-radius:50%;
-background:radial-gradient(circle,rgba(157,78,221,.35) 0%,transparent 70%);
-border:2px solid rgba(199,125,255,.3);display:flex;align-items:center;justify-content:center;
-font-size:110px;animation:pulse 3s ease-in-out infinite;position:relative}
-.brain-ring{position:absolute;inset:-20px;border-radius:50%;border:1px dashed rgba(199,125,255,.25);animation:rotateS 12s linear infinite}
+    .psych-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      width: 90%;
+      max-width: 1050px
+    }
 
-/* ══════════════════════════════════════
+    .pitem {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 22px;
+      margin-bottom: 14px;
+      transition: all .3s
+    }
+
+    .pitem:hover {
+      transform: translateX(8px)
+    }
+
+    .pico {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0
+    }
+
+    .ptxt h4 {
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 3px
+    }
+
+    .ptxt p {
+      color: rgba(255, 255, 255, .55);
+      font-size: 12px
+    }
+
+    .brain {
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .brain-orb {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(157, 78, 221, .35) 0%, transparent 70%);
+      border: 2px solid rgba(199, 125, 255, .3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 110px;
+      animation: pulse 3s ease-in-out infinite;
+      position: relative
+    }
+
+    .brain-ring {
+      position: absolute;
+      inset: -20px;
+      border-radius: 50%;
+      border: 1px dashed rgba(199, 125, 255, .25);
+      animation: rotateS 12s linear infinite
+    }
+
+    /* ══════════════════════════════════════
    SLIDE 7 — IMPACTOS
 ══════════════════════════════════════ */
-.impgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:24px}
-.impcard{padding:26px 14px;text-align:center}
-.impico{font-size:40px;display:block;margin-bottom:10px}
-.impbar{width:3px;height:50px;background:linear-gradient(180deg,var(--primary),var(--lilac));margin:0 auto 12px;border-radius:2px}
-.impname{color:#fff;font-size:13px;font-weight:600}
-.impdesc{color:rgba(255,255,255,.45);font-size:11px;margin-top:6px;line-height:1.5}
+    .impgrid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-top: 24px
+    }
 
-/* ══════════════════════════════════════
+    .impcard {
+      padding: 26px 14px;
+      text-align: center
+    }
+
+    .impico {
+      font-size: 40px;
+      display: block;
+      margin-bottom: 10px
+    }
+
+    .impbar {
+      width: 3px;
+      height: 50px;
+      background: linear-gradient(180deg, var(--primary), var(--lilac));
+      margin: 0 auto 12px;
+      border-radius: 2px
+    }
+
+    .impname {
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    .impdesc {
+      color: rgba(255, 255, 255, .45);
+      font-size: 11px;
+      margin-top: 6px;
+      line-height: 1.5
+    }
+
+    /* ══════════════════════════════════════
    SLIDE 8 — IDADISMO
 ══════════════════════════════════════ */
-.asplit{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;margin-top:22px;align-items:start}
-.aside{padding:26px 24px}
-.aside.bad{border-left:4px solid rgba(255,80,80,.6)}
-.aside.good{border-left:4px solid rgba(80,255,140,.6)}
-.aside-lbl{font-size:11px;font-weight:700;letter-spacing:3px;margin-bottom:14px;text-transform:uppercase}
-.aside.bad .aside-lbl{color:rgba(255,120,120,.9)}
-.aside.good .aside-lbl{color:rgba(100,255,160,.9)}
-.ap{padding:11px 15px;margin-bottom:9px;border-radius:10px;font-size:14px;font-weight:500;line-height:1.4}
-.aside.bad .ap{background:rgba(255,60,60,.1);border:1px solid rgba(255,60,60,.2);color:rgba(255,180,180,.9)}
-.aside.good .ap{background:rgba(60,255,120,.08);border:1px solid rgba(60,255,120,.2);color:rgba(160,255,200,.9)}
-.vs{display:flex;align-items:center;justify-content:center;padding-top:60px}
-.vs-c{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));
-display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:16px}
+    .asplit {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 24px;
+      margin-top: 22px;
+      align-items: start
+    }
 
-/* ══════════════════════════════════════
+    .aside {
+      padding: 26px 24px
+    }
+
+    .aside.bad {
+      border-left: 4px solid rgba(255, 80, 80, .6)
+    }
+
+    .aside.good {
+      border-left: 4px solid rgba(80, 255, 140, .6)
+    }
+
+    .aside-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 14px;
+      text-transform: uppercase
+    }
+
+    .aside.bad .aside-lbl {
+      color: rgba(255, 120, 120, .9)
+    }
+
+    .aside.good .aside-lbl {
+      color: rgba(100, 255, 160, .9)
+    }
+
+    .ap {
+      padding: 11px 15px;
+      margin-bottom: 9px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.4
+    }
+
+    .aside.bad .ap {
+      background: rgba(255, 60, 60, .1);
+      border: 1px solid rgba(255, 60, 60, .2);
+      color: rgba(255, 180, 180, .9)
+    }
+
+    .aside.good .ap {
+      background: rgba(60, 255, 120, .08);
+      border: 1px solid rgba(60, 255, 120, .2);
+      color: rgba(160, 255, 200, .9)
+    }
+
+    .vs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 60px
+    }
+
+    .vs-c {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #fff;
+      font-size: 16px
+    }
+
+    /* ══════════════════════════════════════
    SLIDE 9 — VÍNCULOS
 ══════════════════════════════════════ */
-.bond-vis{display:flex;justify-content:center;align-items:center;gap:0;margin:30px 0;position:relative}
-.bperson{display:flex;flex-direction:column;align-items:center;gap:9px}
-.bavatar{width:86px;height:86px;border-radius:50%;background:rgba(123,44,191,.3);
-border:2px solid rgba(199,125,255,.4);display:flex;align-items:center;justify-content:center;font-size:38px}
-.blabel{color:rgba(255,255,255,.65);font-size:12px}
-.bline{width:70px;height:3px;background:linear-gradient(90deg,var(--lilac),var(--gold));
-margin:0 -8px;align-self:center;position:relative;top:-18px}
-.bheart{position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);font-size:32px;animation:pulse 2s ease-in-out infinite}
-.bvals{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:10px}
-.bval{display:flex;align-items:center;gap:9px;color:rgba(255,255,255,.75);font-size:14px}
-.bdot{width:8px;height:8px;border-radius:50%;background:var(--lilac);flex-shrink:0}
+    .bond-vis {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0;
+      margin: 30px 0;
+      position: relative
+    }
 
-/* ══════════════════════════════════════
+    .bperson {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px
+    }
+
+    .bavatar {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: rgba(123, 44, 191, .3);
+      border: 2px solid rgba(199, 125, 255, .4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px
+    }
+
+    .blabel {
+      color: rgba(255, 255, 255, .65);
+      font-size: 12px
+    }
+
+    .bline {
+      width: 70px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--lilac), var(--gold));
+      margin: 0 -8px;
+      align-self: center;
+      position: relative;
+      top: -18px
+    }
+
+    .bheart {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -55%);
+      font-size: 32px;
+      animation: pulse 2s ease-in-out infinite
+    }
+
+    .bvals {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-top: 10px
+    }
+
+    .bval {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: rgba(255, 255, 255, .75);
+      font-size: 14px
+    }
+
+    .bdot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lilac);
+      flex-shrink: 0
+    }
+
+    /* ══════════════════════════════════════
    SLIDE 10 — SOLIDÃO
 ══════════════════════════════════════ */
-#s10 .content{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:92%;max-width:1100px}
-.sside{padding:36px 32px}
-.sside.alone{border-right:2px solid rgba(199,125,255,.15)}
-.bigemo{font-size:72px;display:block;margin-bottom:18px}
-.sside h3{font-family:'Montserrat',sans-serif;font-size:clamp(20px,2.5vw,28px);font-weight:800;margin-bottom:14px}
-.sside.alone h3{color:rgba(255,130,130,.9)}
-.sside.welc h3{color:rgba(130,255,180,.9)}
-.slist{list-style:none}
-.slist li{padding:7px 0;color:rgba(255,255,255,.7);font-size:14px;display:flex;align-items:center;gap:9px}
-.slist li::before{content:'';width:5px;height:5px;border-radius:50%;flex-shrink:0}
-.alone .slist li::before{background:rgba(255,100,100,.8)}
-.welc .slist li::before{background:rgba(100,255,150,.8)}
+    #s10 .content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      width: 92%;
+      max-width: 1100px
+    }
 
-/* ══════════════════════════════════════
+    .sside {
+      padding: 36px 32px
+    }
+
+    .sside.alone {
+      border-right: 2px solid rgba(199, 125, 255, .15)
+    }
+
+    .bigemo {
+      font-size: 72px;
+      display: block;
+      margin-bottom: 18px
+    }
+
+    .sside h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(20px, 2.5vw, 28px);
+      font-weight: 800;
+      margin-bottom: 14px
+    }
+
+    .sside.alone h3 {
+      color: rgba(255, 130, 130, .9)
+    }
+
+    .sside.welc h3 {
+      color: rgba(130, 255, 180, .9)
+    }
+
+    .slist {
+      list-style: none
+    }
+
+    .slist li {
+      padding: 7px 0;
+      color: rgba(255, 255, 255, .7);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 9px
+    }
+
+    .slist li::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      flex-shrink: 0
+    }
+
+    .alone .slist li::before {
+      background: rgba(255, 100, 100, .8)
+    }
+
+    .welc .slist li::before {
+      background: rgba(100, 255, 150, .8)
+    }
+
+    /* ══════════════════════════════════════
    SLIDE 11 — FAMÍLIA
 ══════════════════════════════════════ */
-.fgrid{display:flex;flex-direction:column;gap:16px;margin-top:22px}
-.fitem{display:flex;align-items:center;gap:22px;padding:20px 28px;transition:all .3s}
-.fitem:hover{transform:translateX(10px);background:rgba(123,44,191,.28)}
-.femo{font-size:34px;width:54px;text-align:center;flex-shrink:0}
-.ftxt h4{color:#fff;font-size:17px;font-weight:600;margin-bottom:3px}
-.ftxt p{color:rgba(255,255,255,.55);font-size:13px}
+    .fgrid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 22px
+    }
 
-/* ══════════════════════════════════════
+    .fitem {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 20px 28px;
+      transition: all .3s
+    }
+
+    .fitem:hover {
+      transform: translateX(10px);
+      background: rgba(123, 44, 191, .28)
+    }
+
+    .femo {
+      font-size: 34px;
+      width: 54px;
+      text-align: center;
+      flex-shrink: 0
+    }
+
+    .ftxt h4 {
+      color: #fff;
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 3px
+    }
+
+    .ftxt p {
+      color: rgba(255, 255, 255, .55);
+      font-size: 13px
+    }
+
+    /* ══════════════════════════════════════
    SLIDE 12 — SINAIS
 ══════════════════════════════════════ */
-.cklist{display:flex;flex-direction:column;gap:13px;margin-top:22px}
-.ckitem{display:flex;align-items:center;gap:18px;padding:18px 24px;
-opacity:0;transform:translateX(-28px);transition:opacity .5s ease,transform .5s ease}
-.ckitem.vis{opacity:1;transform:translateX(0)}
-.ckbox{width:28px;height:28px;border-radius:7px;border:2px solid var(--lilac);
-display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--lilac);transition:all .3s;flex-shrink:0}
-.ckitem:hover .ckbox{background:var(--lilac);color:#fff}
-.cktxt{font-size:16px;color:rgba(255,255,255,.85);flex:1}
-.ckemo{font-size:26px;margin-left:auto}
+    .cklist {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-top: 22px
+    }
 
-/* ══════════════════════════════════════
+    .ckitem {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 24px;
+      opacity: 0;
+      transform: translateX(-28px);
+      transition: opacity .5s ease, transform .5s ease
+    }
+
+    .ckitem.vis {
+      opacity: 1;
+      transform: translateX(0)
+    }
+
+    .ckbox {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 2px solid var(--lilac);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: var(--lilac);
+      transition: all .3s;
+      flex-shrink: 0
+    }
+
+    .ckitem:hover .ckbox {
+      background: var(--lilac);
+      color: #fff
+    }
+
+    .cktxt {
+      font-size: 16px;
+      color: rgba(255, 255, 255, .85);
+      flex: 1
+    }
+
+    .ckemo {
+      font-size: 26px;
+      margin-left: auto
+    }
+
+    /* ══════════════════════════════════════
    SLIDE 13 — COMO AJUDAR
 ══════════════════════════════════════ */
-.jsteps{display:flex;align-items:center;justify-content:space-between;margin-top:34px;gap:8px}
-.jstep{display:flex;flex-direction:column;align-items:center;gap:12px;flex:1}
-.jico{width:76px;height:76px;border-radius:50%;background:rgba(123,44,191,.35);
-border:2px solid rgba(199,125,255,.35);display:flex;align-items:center;justify-content:center;
-font-size:32px;transition:all .35s}
-.jico:hover{background:linear-gradient(135deg,var(--primary),var(--secondary));transform:scale(1.12);box-shadow:0 0 28px rgba(157,78,221,.6)}
-.jlbl{color:#fff;font-weight:600;font-size:13px;text-align:center}
-.jlbl small{color:rgba(255,255,255,.45);font-size:11px;display:block;font-weight:400}
-.jarr{color:rgba(199,125,255,.4);font-size:22px;flex-shrink:0}
-.netgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px;width:100%}
-.netcard{padding:18px;text-align:center}
-.netcard h5{color:var(--lilac);font-weight:600;font-size:13px;margin:6px 0 3px}
-.netcard small{color:rgba(255,255,255,.45);font-size:11px}
+    .jsteps {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 34px;
+      gap: 8px
+    }
 
-/* ══════════════════════════════════════
+    .jstep {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      flex: 1
+    }
+
+    .jico {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: rgba(123, 44, 191, .35);
+      border: 2px solid rgba(199, 125, 255, .35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      transition: all .35s
+    }
+
+    .jico:hover {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      transform: scale(1.12);
+      box-shadow: 0 0 28px rgba(157, 78, 221, .6)
+    }
+
+    .jlbl {
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      text-align: center
+    }
+
+    .jlbl small {
+      color: rgba(255, 255, 255, .45);
+      font-size: 11px;
+      display: block;
+      font-weight: 400
+    }
+
+    .jarr {
+      color: rgba(199, 125, 255, .4);
+      font-size: 22px;
+      flex-shrink: 0
+    }
+
+    .netgrid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 30px;
+      width: 100%
+    }
+
+    .netcard {
+      padding: 18px;
+      text-align: center
+    }
+
+    .netcard h5 {
+      color: var(--lilac);
+      font-weight: 600;
+      font-size: 13px;
+      margin: 6px 0 3px
+    }
+
+    .netcard small {
+      color: rgba(255, 255, 255, .45);
+      font-size: 11px
+    }
+
+    /* ══════════════════════════════════════
    SLIDE 14 — DISQUE 100
 ══════════════════════════════════════ */
-#s14 .glow-bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(123,44,191,.45) 0%,transparent 65%)}
-.dlbl{font-size:clamp(18px,2.5vw,28px);color:rgba(255,255,255,.75);letter-spacing:8px;text-transform:uppercase;font-weight:300;margin-bottom:8px}
-.dnum{font-family:'Montserrat',sans-serif;font-size:clamp(100px,18vw,220px);font-weight:900;line-height:1;
-background:linear-gradient(135deg,#fff,var(--lilac),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;
-background-clip:text;animation:glow 2.2s ease-in-out infinite}
-.dsub{color:rgba(255,255,255,.55);font-size:15px;margin-bottom:34px}
-.dbtn{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--primary),var(--secondary));
-color:#fff;padding:16px 44px;border-radius:50px;font-size:17px;font-weight:700;text-decoration:none;
-box-shadow:0 0 44px rgba(123,44,191,.55);animation:pulse 2.2s ease-in-out infinite;transition:all .3s}
-.dbtn:hover{transform:scale(1.06);box-shadow:0 0 80px rgba(157,78,221,.85)}
-.demerg{display:flex;gap:18px;margin-top:26px;flex-wrap:wrap;justify-content:center}
-.dcard{padding:14px 22px;text-align:center;min-width:140px}
-.dcard .dv{color:var(--gold);font-size:20px;font-weight:700}
-.dcard .dk{color:rgba(255,255,255,.55);font-size:11px;margin-top:2px}
+    #s14 .glow-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(123, 44, 191, .45) 0%, transparent 65%)
+    }
 
-/* ══════════════════════════════════════
+    .dlbl {
+      font-size: clamp(18px, 2.5vw, 28px);
+      color: rgba(255, 255, 255, .75);
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      font-weight: 300;
+      margin-bottom: 8px
+    }
+
+    .dnum {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(100px, 18vw, 220px);
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(135deg, #fff, var(--lilac), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: glow 2.2s ease-in-out infinite
+    }
+
+    .dsub {
+      color: rgba(255, 255, 255, .55);
+      font-size: 15px;
+      margin-bottom: 34px
+    }
+
+    .dbtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      padding: 16px 44px;
+      border-radius: 50px;
+      font-size: 17px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 0 44px rgba(123, 44, 191, .55);
+      animation: pulse 2.2s ease-in-out infinite;
+      transition: all .3s
+    }
+
+    .dbtn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 80px rgba(157, 78, 221, .85)
+    }
+
+    .demerg {
+      display: flex;
+      gap: 18px;
+      margin-top: 26px;
+      flex-wrap: wrap;
+      justify-content: center
+    }
+
+    .dcard {
+      padding: 14px 22px;
+      text-align: center;
+      min-width: 140px
+    }
+
+    .dcard .dv {
+      color: var(--gold);
+      font-size: 20px;
+      font-weight: 700
+    }
+
+    .dcard .dk {
+      color: rgba(255, 255, 255, .55);
+      font-size: 11px;
+      margin-top: 2px
+    }
+
+    /* ══════════════════════════════════════
    SLIDE 15 — REFLEXÃO
 ══════════════════════════════════════ */
-#s15 .glow-bg2{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(157,78,221,.28) 0%,transparent 65%)}
-.qmarks{font-size:100px;color:rgba(199,125,255,.28);line-height:.45;font-family:Georgia,serif;display:block;margin-bottom:14px}
-#qtext{font-family:'Montserrat',sans-serif;font-size:clamp(22px,3.5vw,40px);font-weight:700;
-color:#fff;line-height:1.45;min-height:100px}
-.qauthor{color:var(--gold);font-size:14px;margin-top:28px;letter-spacing:2px;text-transform:uppercase}
+    #s15 .glow-bg2 {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(157, 78, 221, .28) 0%, transparent 65%)
+    }
 
-/* ══════════════════════════════════════
+    .qmarks {
+      font-size: 100px;
+      color: rgba(199, 125, 255, .28);
+      line-height: .45;
+      font-family: Georgia, serif;
+      display: block;
+      margin-bottom: 14px
+    }
+
+    #qtext {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(22px, 3.5vw, 40px);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.45;
+      min-height: 100px
+    }
+
+    .qauthor {
+      color: var(--gold);
+      font-size: 14px;
+      margin-top: 28px;
+      letter-spacing: 2px;
+      text-transform: uppercase
+    }
+
+    /* ══════════════════════════════════════
    SLIDE 16 — ENCERRAMENTO
 ══════════════════════════════════════ */
-.frb{position:absolute;font-size:56px;opacity:.12;pointer-events:none;animation:float 4s ease-in-out infinite}
-.ctitle{font-family:'Montserrat',sans-serif;font-size:clamp(56px,9vw,100px);font-weight:900;color:#fff;margin-bottom:10px}
-.csub{font-family:'Montserrat',sans-serif;font-size:clamp(22px,3.5vw,38px);font-weight:700;
-background:linear-gradient(135deg,var(--lilac),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:24px}
-.cvals{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:20px}
-.cval{padding:10px 26px;border:1px solid rgba(199,125,255,.38);border-radius:50px;
-color:rgba(255,255,255,.8);font-size:14px;font-weight:500;background:rgba(123,44,191,.18);backdrop-filter:blur(10px)}
-</style>
-</head>
-<body>
-<canvas id="canvas"></canvas>
-<div id="progress"></div>
-<div id="dots"></div>
-<button id="fs" onclick="toggleFS()" title="Tela cheia">⛶</button>
-
-<div id="deck">
-
-<!-- ═══════════════ SLIDE 1 — ABERTURA ═══════════════ -->
-<div class="slide bg1" id="s1" data-pos="active">
-  <div class="blob blob1"></div>
-  <div class="blob blob2"></div>
-  <div class="orbit"></div>
-  <div style="text-align:center;z-index:10;padding:40px">
-    <div class="tag a-up d1">Campanha de Conscientização • Junho 2025</div>
-    <div class="main a-up d2">JUNHO<br>VIOLETA</div>
-    <div class="sub a-up d3" style="font-size:clamp(15px,2vw,21px);margin-bottom:32px">
-      Violência Contra a Pessoa Idosa:<br>Um Olhar Social, Humano e Psicológico
-    </div>
-    <div class="badge a-up d4">🎀 &nbsp; Respeito &nbsp;•&nbsp; Dignidade &nbsp;•&nbsp; Proteção</div>
-  </div>
-</div>
-
-<!-- ═══════════════ SLIDE 2 — O QUE É ═══════════════ -->
-<div class="slide bg2" id="s2" data-pos="right">
-  <div style="z-index:10;width:90%;max-width:1000px">
-    <div class="tag a-up d1">Contexto</div>
-    <div class="h2 a-up d2" style="font-size:clamp(26px,4vw,50px);margin-bottom:24px">O que é o <span class="hl">Junho Violeta</span>?</div>
-    <div class="tcard gc a-up d3">
-      <div class="tcard-ico">📅</div>
-      <div>
-        <div class="tcard-date">15 de Junho</div>
-        <div style="color:rgba(255,255,255,.8);font-size:16px;margin-top:6px;font-weight:300">Dia Mundial de Conscientização da Violência Contra a Pessoa Idosa</div>
-        <div style="color:rgba(199,125,255,.6);font-size:13px;margin-top:3px">Instituído pela ONU em 2006</div>
-      </div>
-    </div>
-    <div class="tcard gc a-up d4">
-      <div class="tcard-ico">🎀</div>
-      <div>
-        <div style="color:#fff;font-size:19px;font-weight:700;margin-bottom:6px">A Cor Violeta</div>
-        <div class="sub" style="font-size:14px">Representa dignidade, espiritualidade e a luta pelos direitos das pessoas idosas. Todo o mês de junho é dedicado à conscientização e prevenção.</div>
-      </div>
-    </div>
-    <div class="tcard gc a-up d5">
-      <div class="tcard-ico">⚖️</div>
-      <div>
-        <div style="color:#fff;font-size:19px;font-weight:700;margin-bottom:6px">Estatuto da Pessoa Idosa</div>
-        <div class="sub" style="font-size:14px">Lei nº 10.741/2003, atualizada pela Lei nº 14.423/2022 — garante proteção integral à pessoa com 60 anos ou mais em todo o território nacional.</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════ SLIDE 3 — ESTATÍSTICAS ═══════════════ -->
-<div class="slide bg3" id="s3" data-pos="right">
-  <div style="display:flex;flex-direction:column;align-items:center;gap:24px;z-index:10;width:100%">
-    <div style="text-align:center">
-      <div class="tag a-up d1">Dados Alarmantes</div>
-      <div class="h2 a-up d2" style="font-size:clamp(26px,4vw,50px)">Por que falar <span class="hl">sobre isso</span>?</div>
-    </div>
-    <div class="stats a-zoom d3">
-      <div class="gc scard">
-        <span class="sico">👵</span>
-        <div class="snum" data-target="30" data-suffix="%">0%</div>
-        <div class="slbl">das pessoas idosas sofrerão alguma forma de violência ao longo da vida</div>
-      </div>
-      <div class="gc scard">
-        <span class="sico">🌍</span>
-        <div class="snum" id="stat2">0</div>
-        <div class="slbl">em cada 6 idosos sofre abuso em todo o mundo — OMS, 2022</div>
-      </div>
-      <div class="gc scard">
-        <span class="sico">⚠️</span>
-        <div class="snum" data-target="2" data-suffix="×">0×</div>
-        <div class="slbl">mais chances de violência em idosos com demência ou dependência</div>
-      </div>
-      <div class="gc scard">
-        <span class="sico">🚨</span>
-        <div class="snum" data-target="5" data-suffix="/h">0/h</div>
-        <div class="slbl">denúncias registradas pelo Disque 100 a cada hora no Brasil</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════ SLIDE 4 — DEFINIÇÃO ═══════════════ -->
-<div class="slide bg4" id="s4" data-pos="right">
-  <div style="z-index:10;width:90%;max-width:880px;text-align:center">
-    <div class="tag a-up d1">Definição Oficial</div>
-    <div class="h2 a-up d2" style="font-size:clamp(26px,4vw,50px);margin-bottom:6px">O que é <span class="hl">violência</span><br>contra a pessoa idosa?</div>
-    <div class="gc defcard a-zoom d3">
-      <div class="badge-top">OMS · DEFINIÇÃO OFICIAL</div>
-      <p class="deftext">"Ato único ou repetido, ou falta de ação apropriada, que causa <span class="hl" style="font-weight:600;font-style:normal">dano, sofrimento ou angústia</span> a uma pessoa idosa, que ocorre dentro de qualquer relacionamento em que haja expectativa de <span class="hg" style="font-weight:600;font-style:normal">confiança</span>."</p>
-    </div>
-    <div class="icon-row a-up d4">
-      <div class="ico-item"><div class="ico-circle">🛡️</div><span class="ico-lbl">Proteção</span></div>
-      <div class="ico-item"><div class="ico-circle">🤝</div><span class="ico-lbl">Respeito</span></div>
-      <div class="ico-item"><div class="ico-circle">⚖️</div><span class="ico-lbl">Direitos</span></div>
-      <div class="ico-item"><div class="ico-circle">💜</div><span class="ico-lbl">Dignidade</span></div>
-      <div class="ico-item"><div class="ico-circle">🏠</div><span class="ico-lbl">Segurança</span></div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════ SLIDE 5 — TIPOS ═══════════════ -->
-<div class="slide bg1" id="s5" data-pos="right">
-  <div style="z-index:10;width:94%;max-width:1150px">
-    <div style="text-align:center">
-      <div class="tag a-up d1">Formas de Abuso</div>
-      <div class="h2 a-up d2" style="font-size:clamp(24px,4vw,48px)">Tipos de <span class="hl">Violência</span></div>
-      <div class="sub a-up d2" style="font-size:13px;margin-top:4px">Passe o mouse para saber mais</div>
-    </div>
-    <div class="vgrid a-up d3">
-      <div class="gc vcard"><span class="vico">💢</span><div class="vtitle">Física</div><div class="vdesc">Uso de força que provoca dor, incapacidade ou morte. Inclui tapas, empurrões e contenções forçadas. Geralmente deixa marcas visíveis.</div></div>
-      <div class="gc vcard"><span class="vico">🧠</span><div class="vtitle">Psicológica</div><div class="vdesc">Danos emocionais por humilhações, ameaças e isolamento forçado. A mais comum e menos denunciada — não deixa marcas físicas.</div></div>
-      <div class="gc vcard"><span class="vico">💰</span><div class="vtitle">Financeira</div><div class="vdesc">Exploração de bens sem consentimento: desvio de aposentadoria, heranças antecipadas forçadas e uso indevido de cartões.</div></div>
-      <div class="gc vcard"><span class="vico">🚫</span><div class="vtitle">Negligência</div><div class="vdesc">Omissão de cuidados essenciais: alimentação, medicação, higiene e saúde. Pode ser intencional ou por despreparo do cuidador.</div></div>
-      <div class="gc vcard"><span class="vico">💔</span><div class="vtitle">Abandono</div><div class="vdesc">Deserção total de responsabilidade por quem deveria cuidar, deixando o idoso sem suporte emocional e material básico.</div></div>
-      <div class="gc vcard"><span class="vico">🏥</span><div class="vtitle">Institucional</div><div class="vdesc">Maus-tratos em hospitais, clínicas e abrigos. Pode incluir contenção abusiva, medicação excessiva e desrespeito à autonomia.</div></div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════ SLIDE 6 — PSICOLOGIA ═══════════════ -->
-<div class="slide bg2" id="s6" data-pos="right">
-  <div class="psych-grid" style="z-index:10">
-    <div>
-      <div class="tag a-l d1">Psicologia</div>
-      <div class="h2 a-l d2" style="font-size:clamp(24px,3.5vw,44px);margin-bottom:26px">Psicologia do<br><span class="hl">Envelhecimento</span></div>
-      <div class="gc pitem a-l d2"><div class="pico">🧩</div><div class="ptxt"><h4>Desenvolvimento Contínuo</h4><p>O envelhecimento é um processo ativo de desenvolvimento emocional, cognitivo e social ao longo de toda a vida.</p></div></div>
-      <div class="gc pitem a-l d3"><div class="pico">💡</div><div class="ptxt"><h4>Sabedoria e Experiência</h4><p>Idosos possuem inteligência cristalizada e capacidade única de regulação emocional adquirida ao longo dos anos.</p></div></div>
-      <div class="gc pitem a-l d4"><div class="pico">🔗</div><div class="ptxt"><h4>Necessidade de Vínculos</h4><p>Conexões afetivas são essenciais para saúde mental e longevidade com qualidade de vida plena.</p></div></div>
-      <div class="gc pitem a-l d5"><div class="pico">🌱</div><div class="ptxt"><h4>Resiliência</h4><p>Adaptar-se a perdas e transições é característica marcante do envelhecimento saudável e bem-sucedido.</p></div></div>
-    </div>
-    <div class="brain a-r d3">
-      <div class="brain-orb">🧠<div class="brain-ring"></div></div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════ SLIDE 7 — IMPACTOS ═══════════════ -->
-<div class="slide bg3" id="s7" data-pos="right">
-  <div style="z-index:10;width:92%;max-width:1100px">
-    <div style="text-align:center">
-      <div class="tag a-up d1">Consequências</div>
-      <div class="h2 a-up d2" style="font-size:clamp(24px,4vw,48px)">Impactos <span class="hl">Psicológicos</span> da Violência</div>
-      <div class="sub a-up d2" style="font-size:14px;margin-top:5px">A violência deixa marcas profundas e duradouras na saúde mental</div>
-    </div>
-    <div class="impgrid a-zoom d3">
-      <div class="gc impcard"><span class="impico">😔</span><div class="impbar"></div><div class="impname">Depressão</div><div class="impdesc">Tristeza profunda, perda de prazer e desesperança persistentes que comprometem a qualidade de vida</div></div>
-      <div class="gc impcard"><span class="impico">😰</span><div class="impbar"></div><div class="impname">Ansiedade</div><div class="impdesc">Estado de alerta constante, ataques de pânico e insônia que impedem o descanso adequado</div></div>
-      <div class="gc impcard"><span class="impico">😨</span><div class="impbar"></div><div class="impname">Medo</div><div class="impdesc">Hipervigilância e trauma que comprometem a autonomia e a liberdade de viver plenamente</div></div>
-      <div class="gc impcard"><span class="impico">😶</span><div class="impbar"></div><div class="impname">Solidão</div><div class="impdesc">Isolamento emocional progressivo mesmo quando há pessoas ao redor — solidão existencial</div></div>
-      <div class="gc impcard"><span class="impico">💭</span><div class="impbar"></div><div class="impname">Baixa Autoestima</div><div class="impdesc">Sentimento de inutilidade e inferioridade induzidos e reforçados pelo abuso contínuo</div></div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════ SLIDE 8 — IDADISMO ═══════════════ -->
-<div class="slide bg4" id="s8" data-pos="right">
-  <div style="z-index:10;width:92%;max-width:1050px">
-    <div style="text-align:center;margin-bottom:6px">
-      <div class="tag a-up d1">Preconceito</div>
-      <div class="h2 a-up d2" style="font-size:clamp(24px,4vw,48px)">Idadismo — <span class="hl">Ageismo</span></div>
-      <div class="sub a-up d2" style="font-size:14px">O preconceito baseado na idade que alimenta e naturaliza a violência</div>
-    </div>
-    <div class="asplit a-up d3">
-      <div class="gc aside bad">
-        <div class="aside-lbl">❌ Frases Preconceituosas</div>
-        <div class="ap">"Você já é velho demais para isso"</div>
-        <div class="ap">"Ele não entende nada mais"</div>
-        <div class="ap">"É perda de tempo explicar"</div>
-        <div class="ap">"Idoso não sabe usar tecnologia"</div>
-        <div class="ap">"Não precisa da opinião dele"</div>
-      </div>
-      <div class="vs"><div class="vs-c">→</div></div>
-      <div class="gc aside good">
-        <div class="aside-lbl">✅ Visão Inclusiva</div>
-        <div class="ap">"Sua experiência é fundamental"</div>
-        <div class="ap">"Seu ponto de vista nos enriquece"</div>
-        <div class="ap">"Vamos aprender juntos"</div>
-        <div class="ap">"Cada fase da vida tem seu valor"</div>
-        <div class="ap">"Sua história importa para nós"</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════ SLIDE 9 — VÍNCULOS ═══════════════ -->
-<div class="slide bg1" id="s9" data-pos="right">
-  <div style="z-index:10;width:90%;max-width:880px;text-align:center">
-    <div class="tag a-up d1">Afetividade</div>
-    <div class="h2 a-up d2" style="font-size:clamp(24px,4vw,48px)">Importância dos<br><span class="hl">Vínculos Afetivos</span></div>
-    <div class="sub a-up d2" style="font-size:14px;margin-top:5px">Relações saudáveis são o principal fator protetor para a saúde mental na terceira idade</div>
-    <div class="bond-vis a-zoom d3">
-      <div class="bperson"><div class="bavatar">👵</div><div class="blabel">Pessoa Idosa</div></div>
-      <div class="bline"></div>
-      <div class="bheart">💜</div>
-      <div class="bline"></div>
-      <div class="bperson"><div class="bavatar">👨‍👩‍👧</div><div class="blabel">Família</div></div>
-      <div class="bline"></div>
-      <div class="bline"></div>
-      <div class="bperson"><div class="bavatar">🤝</div><div class="blabel">Comunidade</div></div>
-    </div>
-    <div class="bvals a-up d4">
-      <div class="bval"><div class="bdot"></div>Reduz depressão em até 60%</div>
-      <div class="bval"><div class="bdot"></div>Melhora função cognitiva</div>
-      <div class="bval"><div class="bdot"></div>Aumenta longevidade</div>
-      <div class="bval"><div class="bdot"></div>Fortalece imunidade</div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════ SLIDE 10 — SOLIDÃO ═══════════════ -->
-<div class="slide bg2" id="s10" data-pos="right">
-  <div class="content" style="flex-direction:column;gap:14px;z-index:10;width:100%">
-    <div style="text-align:center">
-      <div class="tag a-up d1">Realidade Social</div>
-      <div class="h2 a-up d2" style="font-size:clamp(24px,4vw,48px)">Solidão na <span class="hl">Terceira Idade</span></div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;width:92%;max-width:1060px;margin:0 auto">
-      <div class="gc sside alone a-r d3">
-        <span class="bigemo">😞</span>
-        <h3>Idoso Isolado</h3>
-        <ul class="slist">
-          <li>Poucos contatos sociais significativos</li>
-          <li>Sensação crescente de invisibilidade</li>
-          <li>Dependência emocional excessiva</li>
-          <li>Alta vulnerabilidade à violência</li>
-          <li>Deterioração acelerada da saúde mental</li>
-          <li>Risco elevado de depressão grave</li>
-        </ul>
-      </div>
-      <div class="gc sside welc a-l d3">
-        <span class="bigemo">😊</span>
-        <h3>Idoso Acolhido</h3>
-        <ul class="slist">
-          <li>Rede de apoio familiar e social ativa</li>
-          <li>Sentimento pleno de pertencimento</li>
-          <li>Participação em grupos e atividades</li>
-          <li>Proteção natural contra abusos</li>
-          <li>Saúde mental fortalecida e estável</li>
-          <li>Envelhecimento ativo e com dignidade</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════ SLIDE 11 — FAMÍLIA ═══════════════ -->
-<div class="slide bg3" id="s11" data-pos="right">
-  <div style="z-index:10;width:90%;max-width:860px">
-    <div style="text-align:center;margin-bottom:6px">
-      <div class="tag a-up d1">Responsabilidade</div>
-      <div class="h2 a-up d2" style="font-size:clamp(24px,4vw,48px)">O Papel da <span class="hl">Família</span></div>
-    </div>
-    <div class="fgrid a-up d3">
-      <div class="gc fitem"><span class="femo">❤️</span><div class="ftxt"><h4>Respeito</h4><p>Tratar com dignidade, considerando a história e a sabedoria de vida construída ao longo dos anos</p></div></div>
-      <div class="gc fitem"><span class="femo">👂</span><div class="ftxt"><h4>Escuta Ativa</h4><p>Ouvir com atenção genuína, validar sentimentos e dar espaço para a expressão de emoções e opiniões</p></div></div>
-      <div class="gc fitem"><span class="femo">🤗</span><div class="ftxt"><h4>Presença Afetiva</h4><p>Estar verdadeiramente presente — não apenas nas necessidades físicas, mas no cuidado emocional cotidiano</p></div></div>
-      <div class="gc fitem"><span class="femo">🛡️</span><div class="ftxt"><h4>Proteção Ativa</h4><p>Identificar riscos, intervir quando necessário e buscar ajuda especializada sem hesitar</p></div></div>
-      <div class="gc fitem"><span class="femo">💜</span><div class="ftxt"><h4>Amor Incondicional</h4><p>O amor que sustenta o envelhecimento com alegria, segurança, dignidade e pertencimento</p></div></div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════ SLIDE 12 — SINAIS ═══════════════ -->
-<div class="slide bg4" id="s12" data-pos="right">
-  <div style="z-index:10;width:90%;max-width:860px">
-    <div style="text-align:center">
-      <div class="tag a-up d1">Alertas</div>
-      <div class="h2 a-up d2" style="font-size:clamp(24px,4vw,48px)">Sinais de <span class="hl">Sofrimento Psicológico</span></div>
-      <div class="sub a-up d2" style="font-size:13px;margin-top:4px">Fique atento a estes sinais em pessoas idosas ao seu redor</div>
-    </div>
-    <div class="cklist a-up d3" id="cklist">
-      <div class="gc ckitem"><div class="ckbox">✓</div><span class="cktxt">Tristeza persistente e choro frequente sem motivo aparente</span><span class="ckemo">😢</span></div>
-      <div class="gc ckitem"><div class="ckbox">✓</div><span class="cktxt">Medo excessivo de pessoas próximas ou de sair de casa</span><span class="ckemo">😰</span></div>
-      <div class="gc ckitem"><div class="ckbox">✓</div><span class="cktxt">Isolamento social e perda de interesse em atividades antes prazerosas</span><span class="ckemo">🚪</span></div>
-      <div class="gc ckitem"><div class="ckbox">✓</div><span class="cktxt">Mudanças repentinas de comportamento ou humor sem explicação</span><span class="ckemo">🔄</span></div>
-      <div class="gc ckitem"><div class="ckbox">✓</div><span class="cktxt">Nervosismo ou medo visível na presença do cuidador</span><span class="ckemo">⚠️</span></div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════ SLIDE 13 — COMO AJUDAR ═══════════════ -->
-<div class="slide bg1" id="s13" data-pos="right">
-  <div style="z-index:10;width:92%;max-width:980px">
-    <div style="text-align:center">
-      <div class="tag a-up d1">Ação</div>
-      <div class="h2 a-up d2" style="font-size:clamp(24px,4vw,48px)">Como Podemos <span class="hl">Ajudar</span>?</div>
-    </div>
-    <div class="jsteps a-up d3">
-      <div class="jstep"><div class="jico">👂</div><div class="jlbl">Escutar<small>Sem julgamento</small></div></div>
-      <div class="jarr">→</div>
-      <div class="jstep"><div class="jico">🤝</div><div class="jlbl">Apoiar<small>Esteja presente</small></div></div>
-      <div class="jarr">→</div>
-      <div class="jstep"><div class="jico">🌟</div><div class="jlbl">Respeitar<small>Autonomia e escolhas</small></div></div>
-      <div class="jarr">→</div>
-      <div class="jstep"><div class="jico">🏥</div><div class="jlbl">Acompanhar<small>Aos serviços de saúde</small></div></div>
-      <div class="jarr">→</div>
-      <div class="jstep"><div class="jico">📞</div><div class="jlbl">Denunciar<small>Disque 100</small></div></div>
-    </div>
-    <div class="netgrid a-up d4">
-      <div class="gc netcard"><div style="font-size:28px">🏛️</div><h5>CRAS / CREAS</h5><small>Assistência Social</small></div>
-      <div class="gc netcard"><div style="font-size:28px">🏥</div><h5>UBS / Hospital</h5><small>Saúde Pública</small></div>
-      <div class="gc netcard"><div style="font-size:28px">👮</div><h5>Delegacia do Idoso</h5><small>Proteção Legal</small></div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════ SLIDE 14 — DISQUE 100 ═══════════════ -->
-<div class="slide bg2" id="s14" data-pos="right">
-  <div class="glow-bg"></div>
-  <div style="z-index:10;text-align:center">
-    <div class="dlbl a-up d1">Como Denunciar</div>
-    <div class="dnum a-zoom d2">100</div>
-    <div style="font-size:clamp(18px,2.5vw,30px);color:var(--lilac);font-weight:700;margin-bottom:10px" class="a-up d3">DISQUE 100</div>
-    <div class="dsub a-up d4">Gratuito &nbsp;•&nbsp; 24 horas &nbsp;•&nbsp; Sigiloso &nbsp;•&nbsp; Nacional</div>
-    <a href="tel:100" class="dbtn a-up d5">📞 &nbsp; Ligue Agora — É Gratuito</a>
-    <div class="demerg a-up d6">
-      <div class="gc dcard"><div class="dv">180</div><div class="dk">Central da Mulher Idosa</div></div>
-      <div class="gc dcard"><div class="dv">190</div><div class="dk">Emergência — Polícia Militar</div></div>
-      <div class="gc dcard"><div class="dv">192</div><div class="dk">SAMU — Urgência Médica</div></div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════ SLIDE 15 — REFLEXÃO ═══════════════ -->
-<div class="slide bg3" id="s15" data-pos="right">
-  <div class="glow-bg2"></div>
-  <div style="z-index:10;text-align:center;padding:40px;max-width:860px">
-    <div class="tag a-up d1">Reflexão Final</div>
-    <span class="qmarks a-in d1">"</span>
-    <div id="qtext" class="a-up d2"></div>
-    <div class="qauthor a-up d5">Junho Violeta &nbsp;•&nbsp; 2025</div>
-  </div>
-</div>
-
-<!-- ═══════════════ SLIDE 16 — ENCERRAMENTO ═══════════════ -->
-<div class="slide bg1" id="s16" data-pos="right">
-  <span class="frb" style="top:9%;left:8%;animation-delay:0s">🎀</span>
-  <span class="frb" style="top:16%;right:9%;animation-delay:1.1s">💜</span>
-  <span class="frb" style="bottom:13%;left:13%;animation-delay:2s;font-size:42px">⭐</span>
-  <span class="frb" style="bottom:18%;right:18%;animation-delay:.6s">🌟</span>
-  <span class="frb" style="top:48%;left:4%;animation-delay:1.6s;font-size:38px">✨</span>
-  <span class="frb" style="top:30%;left:50%;animation-delay:.3s;font-size:36px">🎀</span>
-  <div style="z-index:10;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px">
-    <div class="tag a-up d1">✨ Junho Violeta 2025</div>
-    <div class="ctitle a-up d2">Obrigado!</div>
-    <div class="csub a-up d3">Junho Violeta</div>
-    <div class="sub a-up d4" style="font-size:15px;max-width:560px;line-height:1.7">
-      Cada gesto de respeito, cada ato de cuidado e cada voz levantada em defesa dos nossos idosos constrói uma sociedade mais justa, mais humana e mais digna para todos.
-    </div>
-    <div class="cvals a-up d5">
-      <div class="cval">💜 Respeito</div>
-      <div class="cval">🤝 Cuidado</div>
-      <div class="cval">⭐ Dignidade</div>
-      <div class="cval">🛡️ Proteção</div>
-    </div>
-    <div class="a-up d6" style="color:rgba(199,125,255,.45);font-size:12px;margin-top:8px">
-      #JunhoVioleta &nbsp;•&nbsp; Disque 100 &nbsp;•&nbsp; Proteja quem você ama
-    </div>
-  </div>
-</div>
-
-</div><!-- /deck -->
-
-<!-- NAV -->
-<div id="nav">
-  <button class="nbtn" onclick="prev()">&#8592;</button>
-  <span id="counter">1 / 16</span>
-  <button class="nbtn" onclick="next()">&#8594;</button>
-</div>
-
-<script>
-// ══════════════════════════════════
-// PARTICLE CANVAS
-// ══════════════════════════════════
-const canvas = document.getElementById('canvas');
-const ctx = canvas.getContext('2d');
-function resizeCanvas(){ canvas.width = innerWidth; canvas.height = innerHeight; }
-resizeCanvas();
-window.addEventListener('resize', resizeCanvas);
-
-const COLORS = ['199,125,255','255,209,102','123,44,191','157,78,221'];
-const pts = Array.from({length:70}, () => ({
-  x: Math.random()*innerWidth,
-  y: Math.random()*innerHeight,
-  r: Math.random()*2+.4,
-  dx: (Math.random()-.5)*.4,
-  dy: -(Math.random()*.6+.15),
-  a: Math.random()*.6+.1,
-  c: COLORS[Math.floor(Math.random()*COLORS.length)]
-}));
-
-function tick(){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  pts.forEach(p=>{
-    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-    ctx.fillStyle=`rgba(${p.c},${p.a})`; ctx.fill();
-    p.x+=p.dx; p.y+=p.dy; p.a-=.0008;
-    if(p.y<-10||p.a<=0){
-      p.y=canvas.height+10; p.x=Math.random()*canvas.width;
-      p.a=Math.random()*.6+.1; p.r=Math.random()*2+.4;
+    .frb {
+      position: absolute;
+      font-size: 56px;
+      opacity: .12;
+      pointer-events: none;
+      animation: float 4s ease-in-out infinite
     }
-  });
-  requestAnimationFrame(tick);
-}
-tick();
 
-// ══════════════════════════════════
-// SLIDE SYSTEM
-// ══════════════════════════════════
-const slides = [...document.querySelectorAll('.slide')];
-const TOTAL = slides.length;
-let cur = 0, busy = false;
+    .ctitle {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(56px, 9vw, 100px);
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 10px
+    }
 
-function go(n){
-  if(busy || n===cur || n<0 || n>=TOTAL) return;
-  busy = true;
-  const dir = n > cur ? 1 : -1;
-  const fromEl = slides[cur];
-  const toEl   = slides[n];
+    .csub {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(22px, 3.5vw, 38px);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--lilac), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 24px
+    }
 
-  // instantly position incoming slide off-screen (correct side), no transition
-  toEl.style.transition = 'none';
-  toEl.dataset.pos = dir > 0 ? 'right' : 'left';
-  toEl.offsetHeight; // force reflow
-  toEl.style.transition = '';
+    .cvals {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 20px
+    }
 
-  // fire transitions
-  fromEl.dataset.pos = dir > 0 ? 'left' : 'right';
-  toEl.dataset.pos   = 'active';
+    .cval {
+      padding: 10px 26px;
+      border: 1px solid rgba(199, 125, 255, .38);
+      border-radius: 50px;
+      color: rgba(255, 255, 255, .8);
+      font-size: 14px;
+      font-weight: 500;
+      background: rgba(123, 44, 191, .18);
+      backdrop-filter: blur(10px)
+    }
 
-  cur = n;
-  updateUI();
+    /* ══════════════════════════════════════
+       EDIT MODE
+    ══════════════════════════════════════ */
+    #edit-btn {
+      position: fixed; top: 18px; left: 18px; z-index: 200;
+      background: rgba(0,0,0,.4); backdrop-filter: blur(10px);
+      border: 1px solid rgba(199,125,255,.25); color: #fff;
+      padding: 7px 14px; border-radius: 8px; cursor: pointer;
+      font-size: 13px; font-weight: 600; transition: all .3s;
+      display: flex; align-items: center; gap: 7px;
+    }
+    #edit-btn:hover { background: rgba(123,44,191,.5); border-color: var(--lilac); }
+    #edit-btn.on {
+      background: rgba(123,44,191,.7); border-color: var(--lilac);
+      color: #fff; box-shadow: 0 0 18px rgba(199,125,255,.4);
+    }
+    #edit-toolbar {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+      z-index: 200; display: none; align-items: center; gap: 10px;
+      background: rgba(8,0,26,.88); backdrop-filter: blur(24px);
+      border: 1px solid rgba(199,125,255,.35); padding: 8px 20px;
+      border-radius: 50px; box-shadow: 0 0 30px rgba(199,125,255,.15);
+      white-space: nowrap;
+    }
+    #edit-toolbar.show { display: flex; }
+    .etlbl { color: rgba(199,125,255,.8); font-size: 12px; font-weight: 600; letter-spacing: 1px; }
+    .etbtn {
+      background: rgba(123,44,191,.38); border: 1px solid rgba(199,125,255,.3);
+      color: #fff; padding: 6px 16px; border-radius: 20px; cursor: pointer;
+      font-size: 12px; font-weight: 600; transition: all .3s;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .etbtn:hover { background: var(--primary); border-color: var(--lilac); }
+    .etbtn.red { border-color: rgba(255,80,80,.3); }
+    .etbtn.red:hover { background: rgba(160,20,20,.7); }
+    #save-toast {
+      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg,rgba(20,160,80,.95),rgba(10,120,60,.95));
+      color: #fff; padding: 9px 26px; border-radius: 50px; font-size: 13px;
+      font-weight: 600; z-index: 300; opacity: 0; transition: opacity .4s;
+      pointer-events: none; border: 1px solid rgba(255,255,255,.15);
+      box-shadow: 0 8px 24px rgba(0,0,0,.3);
+    }
+    #save-toast.show { opacity: 1; }
 
-  setTimeout(()=>{ busy=false; onEnter(n); }, 820);
-}
+    /* ── editable elements highlight ── */
+    body.editing [contenteditable="true"] {
+      outline: 1px dashed rgba(199,125,255,.4);
+      border-radius: 3px; cursor: text; min-width: 4px;
+    }
+    body.editing [contenteditable="true"]:hover {
+      outline: 1px dashed rgba(199,125,255,.85);
+      background: rgba(199,125,255,.05);
+    }
+    body.editing [contenteditable="true"]:focus {
+      outline: 2px solid var(--lilac) !important;
+      background: rgba(199,125,255,.07);
+      box-shadow: 0 0 0 4px rgba(199,125,255,.1);
+    }
+    /* gradient-text elements: just show colored outline, no bg */
+    body.editing .main[contenteditable="true"]:focus,
+    body.editing .snum[contenteditable="true"]:focus,
+    body.editing .dnum[contenteditable="true"]:focus,
+    body.editing .csub[contenteditable="true"]:focus {
+      background: rgba(255,255,255,.04);
+    }
+    /* Editing mode — block slide keyboard nav when typing */
+    body.editing { cursor: default; }
+  </style>
+</head>
 
-function next(){ go(cur+1); }
-function prev(){ go(cur-1); }
+<body>
+  <canvas id="canvas"></canvas>
+  <div id="progress"></div>
+  <div id="dots"></div>
 
-document.addEventListener('keydown', e=>{
-  if(['ArrowRight','Space',' '].includes(e.key)){ e.preventDefault(); next(); }
-  if(e.key==='ArrowLeft'){ e.preventDefault(); prev(); }
-});
+  <!-- EDIT BUTTON -->
+  <button id="edit-btn" onclick="toggleEdit()" title="Ativar modo de edição">✏️ Editar</button>
 
-// Swipe
-let tx=0;
-document.addEventListener('touchstart', e=>{ tx=e.touches[0].clientX; });
-document.addEventListener('touchend',   e=>{ const d=e.changedTouches[0].clientX-tx; if(Math.abs(d)>50){ d<0?next():prev(); } });
+  <!-- EDIT TOOLBAR (shown when editing) -->
+  <div id="edit-toolbar">
+    <span class="etlbl">✏️ MODO EDIÇÃO</span>
+    <button class="etbtn" onclick="saveEdits()">💾 Salvar</button>
+    <button class="etbtn" onclick="downloadHTML()">⬇️ Baixar HTML</button>
+    <button class="etbtn red" onclick="resetEdits()">↩️ Resetar</button>
+    <button class="etbtn" onclick="toggleEdit()">✅ Concluir</button>
+  </div>
 
-// ══════════════════════════════════
-// UI — PROGRESS, COUNTER, DOTS
-// ══════════════════════════════════
-const dotsEl = document.getElementById('dots');
-slides.forEach((_,i)=>{
-  const d=document.createElement('div');
-  d.className='dot'+(i===0?' on':'');
-  d.onclick=()=>go(i);
-  dotsEl.appendChild(d);
-});
+  <!-- SAVE TOAST -->
+  <div id="save-toast">✅ Salvo automaticamente</div>
 
-function updateUI(){
-  document.getElementById('progress').style.width=((cur+1)/TOTAL*100)+'%';
-  document.getElementById('counter').textContent=(cur+1)+' / '+TOTAL;
-  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===cur));
-}
+  <button id="fs" onclick="toggleFS()" title="Tela cheia">⛶</button>
 
-// ══════════════════════════════════
-// SLIDE ENTER HOOKS
-// ══════════════════════════════════
-let did = {stats:false, check:false, quote:false};
+  <div id="deck">
 
-function onEnter(n){
-  if(n===2 && !did.stats){ did.stats=true; runCounters(); }
-  if(n===11 && !did.check){ did.check=true; runChecklist(); }
-  if(n===14 && !did.quote){ did.quote=true; setTimeout(typeQuote, 600); }
-}
+    <!-- ═══════════════ SLIDE 1 — ABERTURA ═══════════════ -->
+    <div class="slide bg1" id="s1" data-pos="active">
+      <div class="blob blob1"></div>
+      <div class="blob blob2"></div>
+      <div class="orbit"></div>
+      <div style="text-align:center;z-index:10;padding:40px">
+        <div class="tag a-up d1">Campanha de Conscientização • Junho 2025</div>
+        <div class="main a-up d2">JUNHO<br>VIOLETA</div>
+        <div class="sub a-up d3" style="font-size:clamp(15px,2vw,21px);margin-bottom:32px">
+          Violência Contra a Pessoa Idosa:<br>Um Olhar Social, Humano e Psicológico
+        </div>
+        <div class="badge a-up d4">🎀 &nbsp; Respeito &nbsp;•&nbsp; Dignidade &nbsp;•&nbsp; Proteção</div>
+      </div>
+    </div>
 
-// ══════════════════════════════════
-// ANIMATED COUNTERS (slide 3)
-// ══════════════════════════════════
-function runCounters(){
-  document.querySelectorAll('.snum[data-target]').forEach(el=>{
-    const target = +el.dataset.target;
-    const suffix = el.dataset.suffix || '';
-    let v = 0;
-    const step = target / 80;
-    const t = setInterval(()=>{
-      v = Math.min(v+step, target);
-      el.textContent = (v < target ? Math.floor(v) : target) + suffix;
-      if(v >= target) clearInterval(t);
-    }, 20);
-  });
-  // Stat 2 special case
-  const s2 = document.getElementById('stat2');
-  if(s2){
-    let v=0;
-    const t=setInterval(()=>{ v++; s2.textContent='1 em '+v; if(v>=6)clearInterval(t); },160);
-  }
-}
+    <!-- ═══════════════ SLIDE 2 — O QUE É ═══════════════ -->
+    <div class="slide bg2" id="s2" data-pos="right">
+      <div style="z-index:10;width:90%;max-width:1000px">
+        <div class="tag a-up d1">Contexto</div>
+        <div class="h2 a-up d2" style="font-size:clamp(26px,4vw,50px);margin-bottom:24px">O que é o <span
+            class="hl">Junho Violeta</span>?</div>
+        <div class="tcard gc a-up d3">
+          <div class="tcard-ico">📅</div>
+          <div>
+            <div class="tcard-date">15 de Junho</div>
+            <div style="color:rgba(255,255,255,.8);font-size:16px;margin-top:6px;font-weight:300">Dia Mundial de
+              Conscientização da Violência Contra a Pessoa Idosa</div>
+            <div style="color:rgba(199,125,255,.6);font-size:13px;margin-top:3px">Instituído pela ONU em 2006</div>
+          </div>
+        </div>
+        <div class="tcard gc a-up d4">
+          <div class="tcard-ico">🎀</div>
+          <div>
+            <div style="color:#fff;font-size:19px;font-weight:700;margin-bottom:6px">A Cor Violeta</div>
+            <div class="sub" style="font-size:14px">Representa dignidade, espiritualidade e a luta pelos direitos das
+              pessoas idosas. Todo o mês de junho é dedicado à conscientização e prevenção.</div>
+          </div>
+        </div>
+        <div class="tcard gc a-up d5">
+          <div class="tcard-ico">⚖️</div>
+          <div>
+            <div style="color:#fff;font-size:19px;font-weight:700;margin-bottom:6px">Estatuto da Pessoa Idosa</div>
+            <div class="sub" style="font-size:14px">Lei nº 10.741/2003, atualizada pela Lei nº 14.423/2022 — garante
+              proteção integral à pessoa com 60 anos ou mais em todo o território nacional.</div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-// ══════════════════════════════════
-// CHECKLIST ANIMATION (slide 12)
-// ══════════════════════════════════
-function runChecklist(){
-  document.querySelectorAll('#cklist .ckitem').forEach((el,i)=>{
-    setTimeout(()=> el.classList.add('vis'), i*280);
-  });
-}
+    <!-- ═══════════════ SLIDE 3 — ESTATÍSTICAS ═══════════════ -->
+    <div class="slide bg3" id="s3" data-pos="right">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:24px;z-index:10;width:100%">
+        <div style="text-align:center">
+          <div class="tag a-up d1">Dados Alarmantes</div>
+          <div class="h2 a-up d2" style="font-size:clamp(26px,4vw,50px)">Por que falar <span class="hl">sobre
+              isso</span>?</div>
+        </div>
+        <div class="stats a-zoom d3">
+          <div class="gc scard">
+            <span class="sico">👵</span>
+            <div class="snum" data-target="30" data-suffix="%">0%</div>
+            <div class="slbl">das pessoas idosas sofrerão alguma forma de violência ao longo da vida</div>
+          </div>
+          <div class="gc scard">
+            <span class="sico">🌍</span>
+            <div class="snum" id="stat2">0</div>
+            <div class="slbl">em cada 6 idosos sofre abuso em todo o mundo — OMS, 2022</div>
+          </div>
+          <div class="gc scard">
+            <span class="sico">⚠️</span>
+            <div class="snum" data-target="2" data-suffix="×">0×</div>
+            <div class="slbl">mais chances de violência em idosos com demência ou dependência</div>
+          </div>
+          <div class="gc scard">
+            <span class="sico">🚨</span>
+            <div class="snum" data-target="5" data-suffix="/h">0/h</div>
+            <div class="slbl">denúncias registradas pelo Disque 100 a cada hora no Brasil</div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-// ══════════════════════════════════
-// TYPEWRITER (slide 15)
-// ══════════════════════════════════
-function typeQuote(){
-  const txt = "Uma sociedade que respeita seus idosos valoriza sua própria história.";
-  const el = document.getElementById('qtext');
-  el.textContent='';
-  let i=0;
-  const t=setInterval(()=>{
-    el.textContent += txt[i++];
-    if(i>=txt.length) clearInterval(t);
-  }, 55);
-}
+    <!-- ═══════════════ SLIDE 4 — DEFINIÇÃO ═══════════════ -->
+    <div class="slide bg4" id="s4" data-pos="right">
+      <div style="z-index:10;width:90%;max-width:880px;text-align:center">
+        <div class="tag a-up d1">Definição Oficial</div>
+        <div class="h2 a-up d2" style="font-size:clamp(26px,4vw,50px);margin-bottom:6px">O que é <span
+            class="hl">violência</span><br>contra a pessoa idosa?</div>
+        <div class="gc defcard a-zoom d3">
+          <div class="badge-top">OMS · DEFINIÇÃO OFICIAL</div>
+          <p class="deftext">"Ato único ou repetido, ou falta de ação apropriada, que causa <span class="hl"
+              style="font-weight:600;font-style:normal">dano, sofrimento ou angústia</span> a uma pessoa idosa, que
+            ocorre dentro de qualquer relacionamento em que haja expectativa de <span class="hg"
+              style="font-weight:600;font-style:normal">confiança</span>."</p>
+        </div>
+        <div class="icon-row a-up d4">
+          <div class="ico-item">
+            <div class="ico-circle">🛡️</div><span class="ico-lbl">Proteção</span>
+          </div>
+          <div class="ico-item">
+            <div class="ico-circle">🤝</div><span class="ico-lbl">Respeito</span>
+          </div>
+          <div class="ico-item">
+            <div class="ico-circle">⚖️</div><span class="ico-lbl">Direitos</span>
+          </div>
+          <div class="ico-item">
+            <div class="ico-circle">💜</div><span class="ico-lbl">Dignidade</span>
+          </div>
+          <div class="ico-item">
+            <div class="ico-circle">🏠</div><span class="ico-lbl">Segurança</span>
+          </div>
+        </div>
+      </div>
+    </div>
 
-// ══════════════════════════════════
-// FULLSCREEN
-// ══════════════════════════════════
-function toggleFS(){
-  if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
-  else document.exitFullscreen();
-}
+    <!-- ═══════════════ SLIDE 5 — TIPOS ═══════════════ -->
+    <div class="slide bg1" id="s5" data-pos="right">
+      <div style="z-index:10;width:94%;max-width:1150px">
+        <div style="text-align:center">
+          <div class="tag a-up d1">Formas de Abuso</div>
+          <div class="h2 a-up d2" style="font-size:clamp(24px,4vw,48px)">Tipos de <span class="hl">Violência</span>
+          </div>
+          <div class="sub a-up d2" style="font-size:13px;margin-top:4px">Passe o mouse para saber mais</div>
+        </div>
+        <div class="vgrid a-up d3">
+          <div class="gc vcard"><span class="vico">💢</span>
+            <div class="vtitle">Física</div>
+            <div class="vdesc">Uso de força que provoca dor, incapacidade ou morte. Inclui tapas, empurrões e contenções
+              forçadas. Geralmente deixa marcas visíveis.</div>
+          </div>
+          <div class="gc vcard"><span class="vico">🧠</span>
+            <div class="vtitle">Psicológica</div>
+            <div class="vdesc">Danos emocionais por humilhações, ameaças e isolamento forçado. A mais comum e menos
+              denunciada — não deixa marcas físicas.</div>
+          </div>
+          <div class="gc vcard"><span class="vico">💰</span>
+            <div class="vtitle">Financeira</div>
+            <div class="vdesc">Exploração de bens sem consentimento: desvio de aposentadoria, heranças antecipadas
+              forçadas e uso indevido de cartões.</div>
+          </div>
+          <div class="gc vcard"><span class="vico">🚫</span>
+            <div class="vtitle">Negligência</div>
+            <div class="vdesc">Omissão de cuidados essenciais: alimentação, medicação, higiene e saúde. Pode ser
+              intencional ou por despreparo do cuidador.</div>
+          </div>
+          <div class="gc vcard"><span class="vico">💔</span>
+            <div class="vtitle">Abandono</div>
+            <div class="vdesc">Deserção total de responsabilidade por quem deveria cuidar, deixando o idoso sem suporte
+              emocional e material básico.</div>
+          </div>
+          <div class="gc vcard"><span class="vico">🏥</span>
+            <div class="vtitle">Institucional</div>
+            <div class="vdesc">Maus-tratos em hospitais, clínicas e abrigos. Pode incluir contenção abusiva, medicação
+              excessiva e desrespeito à autonomia.</div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-// ══════════════════════════════════
-// INIT
-// ══════════════════════════════════
-updateUI();
-onEnter(0);
-</script>
+    <!-- ═══════════════ SLIDE 6 — PSICOLOGIA ═══════════════ -->
+    <div class="slide bg2" id="s6" data-pos="right">
+      <div class="psych-grid" style="z-index:10">
+        <div>
+          <div class="tag a-l d1">Psicologia</div>
+          <div class="h2 a-l d2" style="font-size:clamp(24px,3.5vw,44px);margin-bottom:26px">Psicologia do<br><span
+              class="hl">Envelhecimento</span></div>
+          <div class="gc pitem a-l d2">
+            <div class="pico">🧩</div>
+            <div class="ptxt">
+              <h4>Desenvolvimento Contínuo</h4>
+              <p>O envelhecimento é um processo ativo de desenvolvimento emocional, cognitivo e social ao longo de toda
+                a vida.</p>
+            </div>
+          </div>
+          <div class="gc pitem a-l d3">
+            <div class="pico">💡</div>
+            <div class="ptxt">
+              <h4>Sabedoria e Experiência</h4>
+              <p>Idosos possuem inteligência cristalizada e capacidade única de regulação emocional adquirida ao longo
+                dos anos.</p>
+            </div>
+          </div>
+          <div class="gc pitem a-l d4">
+            <div class="pico">🔗</div>
+            <div class="ptxt">
+              <h4>Necessidade de Vínculos</h4>
+              <p>Conexões afetivas são essenciais para saúde mental e longevidade com qualidade de vida plena.</p>
+            </div>
+          </div>
+          <div class="gc pitem a-l d5">
+            <div class="pico">🌱</div>
+            <div class="ptxt">
+              <h4>Resiliência</h4>
+              <p>Adaptar-se a perdas e transições é característica marcante do envelhecimento saudável e bem-sucedido.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="brain a-r d3">
+          <div class="brain-orb">🧠<div class="brain-ring"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SLIDE 7 — IMPACTOS ═══════════════ -->
+    <div class="slide bg3" id="s7" data-pos="right">
+      <div style="z-index:10;width:92%;max-width:1100px">
+        <div style="text-align:center">
+          <div class="tag a-up d1">Consequências</div>
+          <div class="h2 a-up d2" style="font-size:clamp(24px,4vw,48px)">Impactos <span class="hl">Psicológicos</span>
+            da Violência</div>
+          <div class="sub a-up d2" style="font-size:14px;margin-top:5px">A violência deixa marcas profundas e duradouras
+            na saúde mental</div>
+        </div>
+        <div class="impgrid a-zoom d3">
+          <div class="gc impcard"><span class="impico">😔</span>
+            <div class="impbar"></div>
+            <div class="impname">Depressão</div>
+            <div class="impdesc">Tristeza profunda, perda de prazer e desesperança persistentes que comprometem a
+              qualidade de vida</div>
+          </div>
+          <div class="gc impcard"><span class="impico">😰</span>
+            <div class="impbar"></div>
+            <div class="impname">Ansiedade</div>
+            <div class="impdesc">Estado de alerta constante, ataques de pânico e insônia que impedem o descanso adequado
+            </div>
+          </div>
+          <div class="gc impcard"><span class="impico">😨</span>
+            <div class="impbar"></div>
+            <div class="impname">Medo</div>
+            <div class="impdesc">Hipervigilância e trauma que comprometem a autonomia e a liberdade de viver plenamente
+            </div>
+          </div>
+          <div class="gc impcard"><span class="impico">😶</span>
+            <div class="impbar"></div>
+            <div class="impname">Solidão</div>
+            <div class="impdesc">Isolamento emocional progressivo mesmo quando há pessoas ao redor — solidão existencial
+            </div>
+          </div>
+          <div class="gc impcard"><span class="impico">💭</span>
+            <div class="impbar"></div>
+            <div class="impname">Baixa Autoestima</div>
+            <div class="impdesc">Sentimento de inutilidade e inferioridade induzidos e reforçados pelo abuso contínuo
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SLIDE 8 — IDADISMO ═══════════════ -->
+    <div class="slide bg4" id="s8" data-pos="right">
+      <div style="z-index:10;width:92%;max-width:1050px">
+        <div style="text-align:center;margin-bottom:6px">
+          <div class="tag a-up d1">Preconceito</div>
+          <div class="h2 a-up d2" style="font-size:clamp(24px,4vw,48px)">Idadismo — <span class="hl">Ageismo</span>
+          </div>
+          <div class="sub a-up d2" style="font-size:14px">O preconceito baseado na idade que alimenta e naturaliza a
+            violência</div>
+        </div>
+        <div class="asplit a-up d3">
+          <div class="gc aside bad">
+            <div class="aside-lbl">❌ Frases Preconceituosas</div>
+            <div class="ap">"Você já é velho demais para isso"</div>
+            <div class="ap">"Ele não entende nada mais"</div>
+            <div class="ap">"É perda de tempo explicar"</div>
+            <div class="ap">"Idoso não sabe usar tecnologia"</div>
+            <div class="ap">"Não precisa da opinião dele"</div>
+          </div>
+          <div class="vs">
+            <div class="vs-c">→</div>
+          </div>
+          <div class="gc aside good">
+            <div class="aside-lbl">✅ Visão Inclusiva</div>
+            <div class="ap">"Sua experiência é fundamental"</div>
+            <div class="ap">"Seu ponto de vista nos enriquece"</div>
+            <div class="ap">"Vamos aprender juntos"</div>
+            <div class="ap">"Cada fase da vida tem seu valor"</div>
+            <div class="ap">"Sua história importa para nós"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SLIDE 9 — VÍNCULOS ═══════════════ -->
+    <div class="slide bg1" id="s9" data-pos="right">
+      <div style="z-index:10;width:90%;max-width:880px;text-align:center">
+        <div class="tag a-up d1">Afetividade</div>
+        <div class="h2 a-up d2" style="font-size:clamp(24px,4vw,48px)">Importância dos<br><span class="hl">Vínculos
+            Afetivos</span></div>
+        <div class="sub a-up d2" style="font-size:14px;margin-top:5px">Relações saudáveis são o principal fator protetor
+          para a saúde mental na terceira idade</div>
+        <div class="bond-vis a-zoom d3">
+          <div class="bperson">
+            <div class="bavatar">👵</div>
+            <div class="blabel">Pessoa Idosa</div>
+          </div>
+          <div class="bline"></div>
+          <div class="bheart">💜</div>
+          <div class="bline"></div>
+          <div class="bperson">
+            <div class="bavatar">👨‍👩‍👧</div>
+            <div class="blabel">Família</div>
+          </div>
+          <div class="bline"></div>
+          <div class="bline"></div>
+          <div class="bperson">
+            <div class="bavatar">🤝</div>
+            <div class="blabel">Comunidade</div>
+          </div>
+        </div>
+        <div class="bvals a-up d4">
+          <div class="bval">
+            <div class="bdot"></div>Reduz depressão em até 60%
+          </div>
+          <div class="bval">
+            <div class="bdot"></div>Melhora função cognitiva
+          </div>
+          <div class="bval">
+            <div class="bdot"></div>Aumenta longevidade
+          </div>
+          <div class="bval">
+            <div class="bdot"></div>Fortalece imunidade
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SLIDE 10 — SOLIDÃO ═══════════════ -->
+    <div class="slide bg2" id="s10" data-pos="right">
+      <div class="content" style="flex-direction:column;gap:14px;z-index:10;width:100%">
+        <div style="text-align:center">
+          <div class="tag a-up d1">Realidade Social</div>
+          <div class="h2 a-up d2" style="font-size:clamp(24px,4vw,48px)">Solidão na <span class="hl">Terceira
+              Idade</span></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;width:92%;max-width:1060px;margin:0 auto">
+          <div class="gc sside alone a-r d3">
+            <span class="bigemo">😞</span>
+            <h3>Idoso Isolado</h3>
+            <ul class="slist">
+              <li>Poucos contatos sociais significativos</li>
+              <li>Sensação crescente de invisibilidade</li>
+              <li>Dependência emocional excessiva</li>
+              <li>Alta vulnerabilidade à violência</li>
+              <li>Deterioração acelerada da saúde mental</li>
+              <li>Risco elevado de depressão grave</li>
+            </ul>
+          </div>
+          <div class="gc sside welc a-l d3">
+            <span class="bigemo">😊</span>
+            <h3>Idoso Acolhido</h3>
+            <ul class="slist">
+              <li>Rede de apoio familiar e social ativa</li>
+              <li>Sentimento pleno de pertencimento</li>
+              <li>Participação em grupos e atividades</li>
+              <li>Proteção natural contra abusos</li>
+              <li>Saúde mental fortalecida e estável</li>
+              <li>Envelhecimento ativo e com dignidade</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SLIDE 11 — FAMÍLIA ═══════════════ -->
+    <div class="slide bg3" id="s11" data-pos="right">
+      <div style="z-index:10;width:90%;max-width:860px">
+        <div style="text-align:center;margin-bottom:6px">
+          <div class="tag a-up d1">Responsabilidade</div>
+          <div class="h2 a-up d2" style="font-size:clamp(24px,4vw,48px)">O Papel da <span class="hl">Família</span>
+          </div>
+        </div>
+        <div class="fgrid a-up d3">
+          <div class="gc fitem"><span class="femo">❤️</span>
+            <div class="ftxt">
+              <h4>Respeito</h4>
+              <p>Tratar com dignidade, considerando a história e a sabedoria de vida construída ao longo dos anos</p>
+            </div>
+          </div>
+          <div class="gc fitem"><span class="femo">👂</span>
+            <div class="ftxt">
+              <h4>Escuta Ativa</h4>
+              <p>Ouvir com atenção genuína, validar sentimentos e dar espaço para a expressão de emoções e opiniões</p>
+            </div>
+          </div>
+          <div class="gc fitem"><span class="femo">🤗</span>
+            <div class="ftxt">
+              <h4>Presença Afetiva</h4>
+              <p>Estar verdadeiramente presente — não apenas nas necessidades físicas, mas no cuidado emocional
+                cotidiano</p>
+            </div>
+          </div>
+          <div class="gc fitem"><span class="femo">🛡️</span>
+            <div class="ftxt">
+              <h4>Proteção Ativa</h4>
+              <p>Identificar riscos, intervir quando necessário e buscar ajuda especializada sem hesitar</p>
+            </div>
+          </div>
+          <div class="gc fitem"><span class="femo">💜</span>
+            <div class="ftxt">
+              <h4>Amor Incondicional</h4>
+              <p>O amor que sustenta o envelhecimento com alegria, segurança, dignidade e pertencimento</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SLIDE 12 — SINAIS ═══════════════ -->
+    <div class="slide bg4" id="s12" data-pos="right">
+      <div style="z-index:10;width:90%;max-width:860px">
+        <div style="text-align:center">
+          <div class="tag a-up d1">Alertas</div>
+          <div class="h2 a-up d2" style="font-size:clamp(24px,4vw,48px)">Sinais de <span class="hl">Sofrimento
+              Psicológico</span></div>
+          <div class="sub a-up d2" style="font-size:13px;margin-top:4px">Fique atento a estes sinais em pessoas idosas
+            ao seu redor</div>
+        </div>
+        <div class="cklist a-up d3" id="cklist">
+          <div class="gc ckitem">
+            <div class="ckbox">✓</div><span class="cktxt">Tristeza persistente e choro frequente sem motivo
+              aparente</span><span class="ckemo">😢</span>
+          </div>
+          <div class="gc ckitem">
+            <div class="ckbox">✓</div><span class="cktxt">Medo excessivo de pessoas próximas ou de sair de
+              casa</span><span class="ckemo">😰</span>
+          </div>
+          <div class="gc ckitem">
+            <div class="ckbox">✓</div><span class="cktxt">Isolamento social e perda de interesse em atividades antes
+              prazerosas</span><span class="ckemo">🚪</span>
+          </div>
+          <div class="gc ckitem">
+            <div class="ckbox">✓</div><span class="cktxt">Mudanças repentinas de comportamento ou humor sem
+              explicação</span><span class="ckemo">🔄</span>
+          </div>
+          <div class="gc ckitem">
+            <div class="ckbox">✓</div><span class="cktxt">Nervosismo ou medo visível na presença do cuidador</span><span
+              class="ckemo">⚠️</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SLIDE 13 — COMO AJUDAR ═══════════════ -->
+    <div class="slide bg1" id="s13" data-pos="right">
+      <div style="z-index:10;width:92%;max-width:980px">
+        <div style="text-align:center">
+          <div class="tag a-up d1">Ação</div>
+          <div class="h2 a-up d2" style="font-size:clamp(24px,4vw,48px)">Como Podemos <span class="hl">Ajudar</span>?
+          </div>
+        </div>
+        <div class="jsteps a-up d3">
+          <div class="jstep">
+            <div class="jico">👂</div>
+            <div class="jlbl">Escutar<small>Sem julgamento</small></div>
+          </div>
+          <div class="jarr">→</div>
+          <div class="jstep">
+            <div class="jico">🤝</div>
+            <div class="jlbl">Apoiar<small>Esteja presente</small></div>
+          </div>
+          <div class="jarr">→</div>
+          <div class="jstep">
+            <div class="jico">🌟</div>
+            <div class="jlbl">Respeitar<small>Autonomia e escolhas</small></div>
+          </div>
+          <div class="jarr">→</div>
+          <div class="jstep">
+            <div class="jico">🏥</div>
+            <div class="jlbl">Acompanhar<small>Aos serviços de saúde</small></div>
+          </div>
+          <div class="jarr">→</div>
+          <div class="jstep">
+            <div class="jico">📞</div>
+            <div class="jlbl">Denunciar<small>Disque 100</small></div>
+          </div>
+        </div>
+        <div class="netgrid a-up d4">
+          <div class="gc netcard">
+            <div style="font-size:28px">🏛️</div>
+            <h5>CRAS / CREAS</h5><small>Assistência Social</small>
+          </div>
+          <div class="gc netcard">
+            <div style="font-size:28px">🏥</div>
+            <h5>UBS / Hospital</h5><small>Saúde Pública</small>
+          </div>
+          <div class="gc netcard">
+            <div style="font-size:28px">👮</div>
+            <h5>Delegacia do Idoso</h5><small>Proteção Legal</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SLIDE 14 — DISQUE 100 ═══════════════ -->
+    <div class="slide bg2" id="s14" data-pos="right">
+      <div class="glow-bg"></div>
+      <div style="z-index:10;text-align:center">
+        <div class="dlbl a-up d1">Como Denunciar</div>
+        <div class="dnum a-zoom d2">100</div>
+        <div style="font-size:clamp(18px,2.5vw,30px);color:var(--lilac);font-weight:700;margin-bottom:10px"
+          class="a-up d3">DISQUE 100</div>
+        <div class="dsub a-up d4">Gratuito &nbsp;•&nbsp; 24 horas &nbsp;•&nbsp; Sigiloso &nbsp;•&nbsp; Nacional</div>
+        <a href="tel:100" class="dbtn a-up d5">📞 &nbsp; Ligue Agora — É Gratuito</a>
+        <div class="demerg a-up d6">
+          <div class="gc dcard">
+            <div class="dv">180</div>
+            <div class="dk">Central da Mulher Idosa</div>
+          </div>
+          <div class="gc dcard">
+            <div class="dv">190</div>
+            <div class="dk">Emergência — Polícia Militar</div>
+          </div>
+          <div class="gc dcard">
+            <div class="dv">192</div>
+            <div class="dk">SAMU — Urgência Médica</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SLIDE 15 — REFLEXÃO ═══════════════ -->
+    <div class="slide bg3" id="s15" data-pos="right">
+      <div class="glow-bg2"></div>
+      <div style="z-index:10;text-align:center;padding:40px;max-width:860px">
+        <div class="tag a-up d1">Reflexão Final</div>
+        <span class="qmarks a-in d1">"</span>
+        <div id="qtext" class="a-up d2"></div>
+        <div class="qauthor a-up d5">Junho Violeta &nbsp;•&nbsp; 2025</div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SLIDE 16 — ENCERRAMENTO ═══════════════ -->
+    <div class="slide bg1" id="s16" data-pos="right">
+      <span class="frb" style="top:9%;left:8%;animation-delay:0s">🎀</span>
+      <span class="frb" style="top:16%;right:9%;animation-delay:1.1s">💜</span>
+      <span class="frb" style="bottom:13%;left:13%;animation-delay:2s;font-size:42px">⭐</span>
+      <span class="frb" style="bottom:18%;right:18%;animation-delay:.6s">🌟</span>
+      <span class="frb" style="top:48%;left:4%;animation-delay:1.6s;font-size:38px">✨</span>
+      <span class="frb" style="top:30%;left:50%;animation-delay:.3s;font-size:36px">🎀</span>
+      <div style="z-index:10;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px">
+        <div class="tag a-up d1">✨ Junho Violeta 2025</div>
+        <div class="ctitle a-up d2">Obrigado!</div>
+        <div class="csub a-up d3">Junho Violeta</div>
+        <div class="sub a-up d4" style="font-size:15px;max-width:560px;line-height:1.7">
+          Cada gesto de respeito, cada ato de cuidado e cada voz levantada em defesa dos nossos idosos constrói uma
+          sociedade mais justa, mais humana e mais digna para todos.
+        </div>
+        <div class="cvals a-up d5">
+          <div class="cval">💜 Respeito</div>
+          <div class="cval">🤝 Cuidado</div>
+          <div class="cval">⭐ Dignidade</div>
+          <div class="cval">🛡️ Proteção</div>
+        </div>
+        <div class="a-up d6" style="color:rgba(199,125,255,.45);font-size:12px;margin-top:8px">
+          #JunhoVioleta &nbsp;•&nbsp; Disque 100 &nbsp;•&nbsp; Proteja quem você ama
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /deck -->
+
+  <!-- NAV -->
+  <div id="nav">
+    <button class="nbtn" onclick="prev()">&#8592;</button>
+    <span id="counter">1 / 16</span>
+    <button class="nbtn" onclick="next()">&#8594;</button>
+  </div>
+
+  <script>
+    // ══════════════════════════════════
+    // PARTICLE CANVAS
+    // ══════════════════════════════════
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    function resizeCanvas() { canvas.width = innerWidth; canvas.height = innerHeight; }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const COLORS = ['199,125,255', '255,209,102', '123,44,191', '157,78,221'];
+    const pts = Array.from({ length: 70 }, () => ({
+      x: Math.random() * innerWidth,
+      y: Math.random() * innerHeight,
+      r: Math.random() * 2 + .4,
+      dx: (Math.random() - .5) * .4,
+      dy: -(Math.random() * .6 + .15),
+      a: Math.random() * .6 + .1,
+      c: COLORS[Math.floor(Math.random() * COLORS.length)]
+    }));
+
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pts.forEach(p => {
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${p.c},${p.a})`; ctx.fill();
+        p.x += p.dx; p.y += p.dy; p.a -= .0008;
+        if (p.y < -10 || p.a <= 0) {
+          p.y = canvas.height + 10; p.x = Math.random() * canvas.width;
+          p.a = Math.random() * .6 + .1; p.r = Math.random() * 2 + .4;
+        }
+      });
+      requestAnimationFrame(tick);
+    }
+    tick();
+
+    // ══════════════════════════════════
+    // SLIDE SYSTEM
+    // ══════════════════════════════════
+    const slides = [...document.querySelectorAll('.slide')];
+    const TOTAL = slides.length;
+    let cur = 0, busy = false;
+
+    function go(n) {
+      if (busy || n === cur || n < 0 || n >= TOTAL) return;
+      busy = true;
+      const dir = n > cur ? 1 : -1;
+      const fromEl = slides[cur];
+      const toEl = slides[n];
+
+      // instantly position incoming slide off-screen (correct side), no transition
+      toEl.style.transition = 'none';
+      toEl.dataset.pos = dir > 0 ? 'right' : 'left';
+      toEl.offsetHeight; // force reflow
+      toEl.style.transition = '';
+
+      // fire transitions
+      fromEl.dataset.pos = dir > 0 ? 'left' : 'right';
+      toEl.dataset.pos = 'active';
+
+      cur = n;
+      updateUI();
+
+      setTimeout(() => { busy = false; onEnter(n); }, 820);
+    }
+
+    function next() { go(cur + 1); }
+    function prev() { go(cur - 1); }
+
+    document.addEventListener('keydown', e => {
+      // Block slide navigation when user is typing in an editable element
+      if (document.activeElement && document.activeElement.isContentEditable) return;
+      if (['ArrowRight', 'Space', ' '].includes(e.key)) { e.preventDefault(); next(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+    });
+
+    // Swipe
+    let tx = 0;
+    document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
+    document.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) { d < 0 ? next() : prev(); } });
+
+    // ══════════════════════════════════
+    // UI — PROGRESS, COUNTER, DOTS
+    // ══════════════════════════════════
+    const dotsEl = document.getElementById('dots');
+    slides.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === 0 ? ' on' : '');
+      d.onclick = () => go(i);
+      dotsEl.appendChild(d);
+    });
+
+    function updateUI() {
+      document.getElementById('progress').style.width = ((cur + 1) / TOTAL * 100) + '%';
+      document.getElementById('counter').textContent = (cur + 1) + ' / ' + TOTAL;
+      document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('on', i === cur));
+    }
+
+    // ══════════════════════════════════
+    // SLIDE ENTER HOOKS
+    // ══════════════════════════════════
+    let did = { stats: false, check: false, quote: false };
+
+    function onEnter(n) {
+      if (n === 2 && !did.stats) { did.stats = true; runCounters(); }
+      if (n === 11 && !did.check) { did.check = true; runChecklist(); }
+      if (n === 14 && !did.quote) { did.quote = true; setTimeout(typeQuote, 600); }
+    }
+
+    // ══════════════════════════════════
+    // ANIMATED COUNTERS (slide 3)
+    // ══════════════════════════════════
+    function runCounters() {
+      document.querySelectorAll('.snum[data-target]').forEach(el => {
+        const target = +el.dataset.target;
+        const suffix = el.dataset.suffix || '';
+        let v = 0;
+        const step = target / 80;
+        const t = setInterval(() => {
+          v = Math.min(v + step, target);
+          el.textContent = (v < target ? Math.floor(v) : target) + suffix;
+          if (v >= target) clearInterval(t);
+        }, 20);
+      });
+      // Stat 2 special case
+      const s2 = document.getElementById('stat2');
+      if (s2) {
+        let v = 0;
+        const t = setInterval(() => { v++; s2.textContent = '1 em ' + v; if (v >= 6) clearInterval(t); }, 160);
+      }
+    }
+
+    // ══════════════════════════════════
+    // CHECKLIST ANIMATION (slide 12)
+    // ══════════════════════════════════
+    function runChecklist() {
+      document.querySelectorAll('#cklist .ckitem').forEach((el, i) => {
+        setTimeout(() => el.classList.add('vis'), i * 280);
+      });
+    }
+
+    // ══════════════════════════════════
+    // TYPEWRITER (slide 15)
+    // ══════════════════════════════════
+    function typeQuote() {
+      const txt = "Uma sociedade que respeita seus idosos valoriza sua própria história.";
+      const el = document.getElementById('qtext');
+      el.textContent = '';
+      let i = 0;
+      const t = setInterval(() => {
+        el.textContent += txt[i++];
+        if (i >= txt.length) clearInterval(t);
+      }, 55);
+    }
+
+    // ══════════════════════════════════
+    // FULLSCREEN
+    // ══════════════════════════════════
+    function toggleFS() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => { });
+      else document.exitFullscreen();
+    }
+
+    // ══════════════════════════════════
+    // EDIT MODE
+    // ══════════════════════════════════
+
+    // All selectors whose text/content should be editable
+    const EDIT_SELS = [
+      // Headings & titles
+      '.tag', '.h2', '#s1 .main', '#s1 .badge',
+      '.tcard-date', '.badge-top',
+      // Subtitles & paragraphs
+      '.sub', '.deftext', '.slbl',
+      // Cards
+      '.vtitle', '.vdesc',
+      '.ptxt h4', '.ptxt p',
+      '.impname', '.impdesc',
+      '.aside-lbl', '.ap',
+      '.blabel',
+      '.sside h3', '.slist li',
+      '.ftxt h4', '.ftxt p',
+      '.cktxt',
+      '.jlbl',
+      '.netcard h5', '.netcard small',
+      // Slide 14 – Disque 100
+      '.dlbl', '.dnum', '.dsub', '.dv', '.dk',
+      // Slide 15 – Reflexão
+      '#qtext', '.qauthor',
+      // Slide 16 – Encerramento
+      '.ctitle', '.csub', '.cval',
+      // Inline divs with text content (slide 2, 6, 9, 10, 13 etc)
+      '.tcard > div > div[style]',
+      '.snum',
+      // bval text node wrapper
+      '.bval',
+      // Stat icons (emojis editable too)
+      '.sico', '.tcard-ico', '.vico', '.impico',
+      '.femo', '.ckemo', '.jico',
+      '.bigemo', '.qmarks', '.bheart',
+      '.frb',
+      // Closing tag line
+      '[style*="rgba(199,125,255,.45)"]'
+    ];
+
+    // Assign stable IDs to every editable element once
+    let eidCounter = 0;
+    function assignEids() {
+      EDIT_SELS.forEach(sel => {
+        try {
+          document.querySelectorAll(sel).forEach(el => {
+            if (!el.dataset.eid) el.dataset.eid = 'e' + (eidCounter++);
+          });
+        } catch(e) {}
+      });
+    }
+
+    let editMode = false;
+    let saveTimer = null;
+
+    function toggleEdit() {
+      editMode = !editMode;
+      const btn = document.getElementById('edit-btn');
+      const tb  = document.getElementById('edit-toolbar');
+
+      if (editMode) {
+        document.body.classList.add('editing');
+        btn.classList.add('on');
+        btn.innerHTML = '🔒 Sair da Edição';
+        tb.classList.add('show');
+        // Make every element contenteditable
+        EDIT_SELS.forEach(sel => {
+          try {
+            document.querySelectorAll(sel).forEach(el => {
+              el.contentEditable = 'true';
+              el.spellcheck = false;
+            });
+          } catch(e) {}
+        });
+        // Also handle inline-style divs with visible text that aren't caught above
+        document.querySelectorAll('#deck *').forEach(el => {
+          if (el.children.length === 0 && el.textContent.trim().length > 0
+              && !el.closest('script') && !el.closest('style')
+              && !['CANVAS','BUTTON','INPUT','TEXTAREA'].includes(el.tagName)
+              && !el.hasAttribute('contenteditable')) {
+            el.contentEditable = 'true';
+            el.spellcheck = false;
+            if (!el.dataset.eid) el.dataset.eid = 'e' + (eidCounter++);
+          }
+        });
+      } else {
+        document.body.classList.remove('editing');
+        btn.classList.remove('on');
+        btn.innerHTML = '✏️ Editar';
+        tb.classList.remove('show');
+        document.querySelectorAll('[contenteditable]').forEach(el => {
+          el.removeAttribute('contenteditable');
+        });
+        saveEdits();
+      }
+    }
+
+    // ── AUTO-SAVE on every keystroke ──
+    document.addEventListener('input', e => {
+      if (!editMode) return;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => { saveEdits(true); }, 800);
+    });
+
+    function saveEdits(silent) {
+      const data = {};
+      document.querySelectorAll('[data-eid]').forEach(el => {
+        data[el.dataset.eid] = el.innerHTML;
+      });
+      localStorage.setItem('junho-violeta-v1', JSON.stringify(data));
+      if (!silent) showToast('✅ Salvo!');
+      else showToast('✅ Salvo automaticamente');
+    }
+
+    function loadEdits() {
+      const raw = localStorage.getItem('junho-violeta-v1');
+      if (!raw) return;
+      try {
+        const data = JSON.parse(raw);
+        document.querySelectorAll('[data-eid]').forEach(el => {
+          if (data[el.dataset.eid] !== undefined) {
+            el.innerHTML = data[el.dataset.eid];
+          }
+        });
+      } catch(e) {}
+    }
+
+    function resetEdits() {
+      if (!confirm('Resetar TODOS os textos para o original? Esta ação não pode ser desfeita.')) return;
+      localStorage.removeItem('junho-violeta-v1');
+      location.reload();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('save-toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    // ── DOWNLOAD edited HTML ──
+    function downloadHTML() {
+      // Clone the document, strip edit UI & contenteditable attrs
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+      clone.querySelectorAll('#edit-btn, #edit-toolbar, #save-toast').forEach(el => el.remove());
+      clone.querySelectorAll('[data-eid]').forEach(el => delete el.dataset.eid);
+      const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'junho-violeta-editado.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast('⬇️ Download iniciado!');
+    }
+
+    // ══════════════════════════════════
+    // INIT
+    // ══════════════════════════════════
+    assignEids();
+    loadEdits();   // restore any saved edits
+    updateUI();
+    onEnter(0);
+  </script>
 </body>
+
 </html>
